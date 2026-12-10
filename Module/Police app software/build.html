@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#080b12">
+  <title>Open modules | Aegis Field Approval</title>
+  <link rel="icon" href="../../public/apex.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+  <p class="notice"><b>Designs only.</b> Nobody has built, weighed or flown one yet. <a href="../../explore.html#safety">See the limits</a></p>
+  <header class="bar">
+    <a class="logo" href="./index.html" aria-label="Aegis Field Approval"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 28h-7.2L16 15.4 9.2 28H2Z" fill="currentColor"/><path d="M16 20.2 20.3 28h-8.6Z" fill="#ff6b2c"/></svg><span>Aegis Field Approval</span></a>
+    <nav class="links" id="links" aria-label="Pages"><a href="./index.html">Approve a launch</a><a href="./fleet.html">Fleet readiness</a><a href="./build.html" aria-current="page">Open modules</a><a href="./report.html">Report</a></nav>
+    <div class="side"><button type="button" class="theme">Daylight</button><a class="btn" href="./signin.html">Sign in</a><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 6h16M2 14h16"/></svg></button></div>
+  </header>
+  <div class="top"><img src="../../public/img/versions.webp" alt="" width="1920" height="1080"><div class="wrap"><h1>Open modules</h1><p class="lead">Designs anyone can use, change and share, and which drones can carry each one.</p></div></div>
+  <main id="app" class="wrap" tabindex="-1">
+    <section class="card" aria-labelledby="h-open">
+      <h2 id="h-open">Module registry <small id="open-src"></small></h2>
+      <div class="pick row" id="open-pick" role="group" aria-label="Show modules that fit"></div>
+      <ul class="mods" id="open" aria-live="polite"></ul>
+      <p class="muted small">The line on each bar is what that drone can carry after its bracket. <a href="https://github.com/Sarthak-bit-coder/aegis-modules" target="_blank" rel="noopener noreferrer">Open the registry on GitHub</a></p>
+    </section>
+
+    <div class="two wide-left">
+      <section class="card" aria-labelledby="h-check">
+        <h2 id="h-check">Check your own module</h2>
+        <label class="field" for="def">Module definition (JSON)<textarea id="def" class="code" rows="18" spellcheck="false"></textarea></label>
+        <div class="row"><button type="button" class="primary" id="check">Check it</button></div>
+        <div id="out" aria-live="polite"></div>
+      </section>
+      <div class="col">
+        <section class="card" aria-labelledby="h-how">
+          <h2 id="h-how">Add one in three steps</h2>
+          <ol class="plain">
+            <li>Change the example until the check passes.</li>
+            <li>Design the insert around the cartridge shell in the <a href="../../explore.html#print">printable parts</a>.</li>
+            <li>Press Share on GitHub. It opens a new file with your definition filled in, and GitHub walks you through the pull request.</li>
+          </ol>
+          <p class="muted small">Every module uses the same shell, battery, signed tag and latch. The dock weighs yours, reads its passport and waits for a person to approve, like any other.</p>
+        </section>
+        <section class="card" aria-labelledby="h-shared">
+          <h2 id="h-shared">Examples in this app</h2>
+          <ul class="checks" id="shared"></ul>
+        </section>
+      </div>
+    </div>
+
+    <section class="card" aria-labelledby="h-links">
+      <h2 id="h-links">Useful links</h2>
+      <div class="linkset" id="linkset"></div>
+    </section>
+  </main>
+  <footer class="foot"><div class="wrap"><div><a class="logo" href="../../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 28h-7.2L16 15.4 9.2 28H2Z" fill="currentColor"/><path d="M16 20.2 20.3 28h-8.6Z" fill="#ff6b2c"/></svg><span>Apex Aerodynamics</span></a><p>A student engineering team. Aegis is our Conrad Challenge entry. Code is MIT and module hardware is CERN-OHL-P, so anyone can build on it.</p></div></div></footer>
+  <script type="module" src="./shell.js"></script>
+  <script type="module" src="./build-app.js"></script>
+</body>
+</html>

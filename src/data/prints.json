@@ -1,0 +1,787 @@
+[
+  {
+    "id": "p-corners",
+    "name": "Corner bracket",
+    "goesIn": "Dock",
+    "qty": 8,
+    "material": "PLA",
+    "grams": 11.58,
+    "time": "40m 29s",
+    "size": [
+      52,
+      52,
+      34
+    ],
+    "longest": 52,
+    "wave": 2,
+    "support": false,
+    "file": "corner-bracket",
+    "meshIds": [
+      "corner-brackets"
+    ]
+  },
+  {
+    "id": "p-lift-bracket",
+    "name": "Lift motor bracket",
+    "goesIn": "Dock",
+    "qty": 1,
+    "material": "PETG",
+    "grams": 29.6,
+    "time": "1h 13m 3s",
+    "size": [
+      100,
+      45,
+      56
+    ],
+    "longest": 100,
+    "wave": 3,
+    "support": false,
+    "file": "lift-motor-bracket",
+    "meshIds": [
+      "lift-motor-bracket"
+    ]
+  },
+  {
+    "id": "p-rod-bottom",
+    "name": "Rod clamp, bottom",
+    "goesIn": "Dock",
+    "qty": 2,
+    "material": "PETG",
+    "grams": 11.65,
+    "time": "34m 4s",
+    "size": [
+      74,
+      28,
+      22
+    ],
+    "longest": 74,
+    "wave": 3,
+    "support": false,
+    "file": "rod-clamp-bottom",
+    "meshIds": [
+      "rod-holders"
+    ]
+  },
+  {
+    "id": "p-stop-bottom",
+    "name": "End-stop post, bottom",
+    "goesIn": "Dock",
+    "qty": 1,
+    "material": "PETG",
+    "grams": 6.04,
+    "time": "43m 0s",
+    "size": [
+      34,
+      14,
+      53.5
+    ],
+    "longest": 53.5,
+    "wave": 3,
+    "support": false,
+    "file": "end-stop-post-bottom",
+    "meshIds": [
+      "limit-switches"
+    ]
+  },
+  {
+    "id": "p-nut-bracket",
+    "name": "Lead nut bracket",
+    "goesIn": "Dock",
+    "qty": 1,
+    "material": "PETG",
+    "grams": 8.33,
+    "time": "33m 28s",
+    "size": [
+      29,
+      60,
+      28
+    ],
+    "longest": 60,
+    "wave": 4,
+    "support": false,
+    "file": "lead-nut-bracket",
+    "meshIds": [
+      "lift-carriage"
+    ]
+  },
+  {
+    "id": "p-carriage",
+    "name": "Lift carriage",
+    "goesIn": "Dock",
+    "qty": 1,
+    "material": "PETG",
+    "grams": 105.9,
+    "time": "5h 30m 40s",
+    "size": [
+      112.3,
+      208,
+      65
+    ],
+    "longest": 208,
+    "wave": 4,
+    "support": false,
+    "strong": true,
+    "file": "lift-carriage",
+    "meshIds": [
+      "lift-carriage"
+    ]
+  },
+  {
+    "id": "p-platform",
+    "name": "Lift platform",
+    "goesIn": "Dock",
+    "qty": 1,
+    "material": "PETG",
+    "grams": 16.85,
+    "time": "53m 47s",
+    "size": [
+      37,
+      110,
+      13
+    ],
+    "longest": 110,
+    "wave": 4,
+    "support": true,
+    "file": "lift-platform",
+    "meshIds": [
+      "load-cell-mount"
+    ]
+  },
+  {
+    "id": "p-rod-top",
+    "name": "Rod clamp, top",
+    "goesIn": "Dock",
+    "qty": 2,
+    "material": "PETG",
+    "grams": 21.67,
+    "time": "1h 13m 4s",
+    "size": [
+      72,
+      28,
+      62
+    ],
+    "longest": 72,
+    "wave": 5,
+    "support": false,
+    "file": "rod-clamp-top",
+    "meshIds": [
+      "rod-holders"
+    ]
+  },
+  {
+    "id": "p-stop-top",
+    "name": "End-stop post, top",
+    "goesIn": "Dock",
+    "qty": 1,
+    "material": "PETG",
+    "grams": 7.04,
+    "time": "51m 51s",
+    "size": [
+      34,
+      14,
+      65
+    ],
+    "longest": 65,
+    "wave": 5,
+    "support": false,
+    "file": "end-stop-post-top",
+    "meshIds": [
+      "limit-switches"
+    ]
+  },
+  {
+    "id": "p-nfc",
+    "name": "NFC reader bracket",
+    "goesIn": "Dock",
+    "qty": 1,
+    "material": "PLA",
+    "grams": 15.31,
+    "time": "54m 48s",
+    "size": [
+      70,
+      54,
+      36
+    ],
+    "longest": 70,
+    "wave": 5,
+    "support": false,
+    "file": "nfc-reader-bracket",
+    "meshIds": [
+      "nfc-mount"
+    ]
+  },
+  {
+    "id": "p-stand",
+    "name": "Carousel stand",
+    "goesIn": "Dock",
+    "qty": 1,
+    "material": "PLA",
+    "grams": 156.48,
+    "time": "6h 42m 54s",
+    "size": [
+      156,
+      156,
+      136
+    ],
+    "longest": 156,
+    "wave": 6,
+    "support": false,
+    "file": "carousel-stand",
+    "meshIds": [
+      "carousel-motor-bracket"
+    ]
+  },
+  {
+    "id": "p-hub",
+    "name": "Carousel hub",
+    "goesIn": "Dock",
+    "qty": 1,
+    "material": "PLA",
+    "grams": 121.92,
+    "time": "5h 10m 38s",
+    "size": [
+      196,
+      196,
+      20
+    ],
+    "longest": 196,
+    "wave": 6,
+    "support": false,
+    "file": "carousel-hub",
+    "meshIds": [
+      "carousel-disc"
+    ]
+  },
+  {
+    "id": "p-index-post",
+    "name": "Carousel index post",
+    "goesIn": "Dock",
+    "qty": 1,
+    "material": "PLA",
+    "grams": 41.68,
+    "time": "2h 59m 20s",
+    "size": [
+      50.9,
+      55.3,
+      176
+    ],
+    "longest": 176,
+    "wave": 6,
+    "support": false,
+    "file": "carousel-index-post",
+    "meshIds": [
+      "carousel-index"
+    ]
+  },
+  {
+    "id": "p-plunger",
+    "name": "Index plunger",
+    "goesIn": "Dock",
+    "qty": 1,
+    "material": "PETG",
+    "grams": 0.62,
+    "time": "5m 53s",
+    "size": [
+      8,
+      8,
+      19.1
+    ],
+    "longest": 19.1,
+    "wave": 6,
+    "support": false,
+    "file": "index-plunger",
+    "meshIds": [
+      "carousel-index"
+    ]
+  },
+  {
+    "id": "p-knob",
+    "name": "Index pull knob",
+    "goesIn": "Dock",
+    "qty": 1,
+    "material": "PETG",
+    "grams": 1.07,
+    "time": "8m 47s",
+    "size": [
+      14,
+      14,
+      11.7
+    ],
+    "longest": 14,
+    "wave": 6,
+    "support": false,
+    "file": "index-pull-knob",
+    "meshIds": [
+      "carousel-index"
+    ]
+  },
+  {
+    "id": "p-disc",
+    "name": "Carousel disc",
+    "goesIn": "Dock",
+    "qty": 1,
+    "material": "PLA",
+    "grams": 223.08,
+    "time": "9h 31m 13s",
+    "size": [
+      380.7,
+      382,
+      6
+    ],
+    "longest": 382,
+    "wave": 7,
+    "support": false,
+    "file": "carousel-disc",
+    "meshIds": [
+      "carousel-disc"
+    ]
+  },
+  {
+    "id": "p-cups",
+    "name": "Carousel cup",
+    "goesIn": "Dock",
+    "qty": 5,
+    "material": "PLA",
+    "grams": 29.86,
+    "time": "1h 8m 14s",
+    "size": [
+      78,
+      138,
+      30
+    ],
+    "longest": 138,
+    "wave": 7,
+    "support": false,
+    "file": "carousel-cup",
+    "meshIds": [
+      "slot-cups"
+    ]
+  },
+  {
+    "id": "p-charge-post",
+    "name": "Charge post",
+    "goesIn": "Dock",
+    "qty": 5,
+    "material": "PLA",
+    "grams": 5.98,
+    "time": "39m 32s",
+    "size": [
+      34,
+      8.2,
+      40.3
+    ],
+    "longest": 40.3,
+    "wave": 7,
+    "support": false,
+    "file": "charge-post",
+    "meshIds": [
+      "slot-cups"
+    ]
+  },
+  {
+    "id": "p-elec-tray",
+    "name": "Electronics tray",
+    "goesIn": "Dock",
+    "qty": 1,
+    "material": "PLA",
+    "grams": 41.27,
+    "time": "1h 44m 21s",
+    "size": [
+      90,
+      190,
+      7
+    ],
+    "longest": 190,
+    "wave": 8,
+    "support": false,
+    "file": "electronics-tray",
+    "meshIds": [
+      "controller-tray"
+    ]
+  },
+  {
+    "id": "p-clips",
+    "name": "Cable clip",
+    "goesIn": "Dock",
+    "qty": 6,
+    "material": "PETG",
+    "grams": 1.18,
+    "time": "8m 44s",
+    "size": [
+      24,
+      12,
+      10
+    ],
+    "longest": 24,
+    "wave": 8,
+    "support": false,
+    "file": "cable-clip",
+    "meshIds": [
+      "cable-clips"
+    ]
+  },
+  {
+    "id": "p-release-post",
+    "name": "Release servo post",
+    "goesIn": "Dock",
+    "qty": 1,
+    "material": "PLA",
+    "grams": 18.43,
+    "time": "1h 39m 57s",
+    "size": [
+      52,
+      51.5,
+      101
+    ],
+    "longest": 101,
+    "wave": 9,
+    "support": false,
+    "file": "release-servo-post",
+    "meshIds": [
+      "release-pin-holder"
+    ]
+  },
+  {
+    "id": "p-finger",
+    "name": "Release finger",
+    "goesIn": "Dock",
+    "qty": 1,
+    "material": "PETG",
+    "grams": 1.64,
+    "time": "6m 25s",
+    "size": [
+      39,
+      16,
+      6
+    ],
+    "longest": 39,
+    "wave": 9,
+    "support": false,
+    "file": "release-finger",
+    "meshIds": [
+      "release-pin"
+    ]
+  },
+  {
+    "id": "p-guides",
+    "name": "Landing corner guide",
+    "goesIn": "Dock",
+    "qty": 4,
+    "material": "PLA",
+    "grams": 32.21,
+    "time": "1h 19m 46s",
+    "size": [
+      74,
+      74,
+      40
+    ],
+    "longest": 74,
+    "wave": 9,
+    "support": false,
+    "file": "landing-corner-guide",
+    "meshIds": [
+      "funnel"
+    ]
+  },
+  {
+    "id": "p-foot-3",
+    "name": "Panel foot, 3 mm",
+    "goesIn": "Dock",
+    "qty": 2,
+    "material": "PETG",
+    "grams": 3.98,
+    "time": "24m 43s",
+    "size": [
+      40,
+      7,
+      28
+    ],
+    "longest": 40,
+    "wave": 10,
+    "support": false,
+    "file": "panel-foot-3-mm",
+    "meshIds": [
+      "front-door"
+    ]
+  },
+  {
+    "id": "p-button-3",
+    "name": "Panel turn button, 3 mm",
+    "goesIn": "Dock",
+    "qty": 2,
+    "material": "PETG",
+    "grams": 1.53,
+    "time": "7m 20s",
+    "size": [
+      31,
+      14,
+      8
+    ],
+    "longest": 31,
+    "wave": 10,
+    "support": false,
+    "file": "panel-turn-button-3-mm",
+    "meshIds": [
+      "front-door"
+    ]
+  },
+  {
+    "id": "p-foot-6",
+    "name": "Panel foot, 6 mm",
+    "goesIn": "Dock",
+    "qty": 2,
+    "material": "PETG",
+    "grams": 4.71,
+    "time": "25m 35s",
+    "size": [
+      40,
+      10,
+      28
+    ],
+    "longest": 40,
+    "wave": 10,
+    "support": false,
+    "file": "panel-foot-6-mm",
+    "meshIds": [
+      "enclosure-panels"
+    ]
+  },
+  {
+    "id": "p-button-6",
+    "name": "Panel turn button, 6 mm",
+    "goesIn": "Dock",
+    "qty": 2,
+    "material": "PETG",
+    "grams": 1.77,
+    "time": "9m 30s",
+    "size": [
+      31,
+      14,
+      11
+    ],
+    "longest": 31,
+    "wave": 10,
+    "support": false,
+    "file": "panel-turn-button-6-mm",
+    "meshIds": [
+      "enclosure-panels"
+    ]
+  },
+  {
+    "id": "p-tub",
+    "name": "Module tub",
+    "goesIn": "Cartridge",
+    "qty": 2,
+    "material": "PETG",
+    "grams": 53.17,
+    "time": "2h 0m 58s",
+    "size": [
+      130,
+      70,
+      57.5
+    ],
+    "longest": 130,
+    "wave": 11,
+    "support": false,
+    "file": "module-tub",
+    "meshIds": [
+      "cart-shell-lower"
+    ]
+  },
+  {
+    "id": "p-lid",
+    "name": "Module lid",
+    "goesIn": "Cartridge",
+    "qty": 2,
+    "material": "PETG",
+    "grams": 26.86,
+    "time": "1h 12m 12s",
+    "size": [
+      130,
+      70,
+      9
+    ],
+    "longest": 130,
+    "wave": 11,
+    "support": false,
+    "strong": true,
+    "file": "module-lid",
+    "meshIds": [
+      "cart-shell-upper"
+    ]
+  },
+  {
+    "id": "p-cradle",
+    "name": "Pouch frame",
+    "goesIn": "Cartridge",
+    "qty": 2,
+    "material": "PETG",
+    "grams": 24.56,
+    "time": "1h 9m 11s",
+    "size": [
+      126,
+      70,
+      40
+    ],
+    "longest": 126,
+    "wave": 11,
+    "support": true,
+    "file": "pouch-frame",
+    "meshIds": [
+      "cart-cradle"
+    ]
+  },
+  {
+    "id": "p-hook",
+    "name": "Pouch latch arm",
+    "goesIn": "Cartridge",
+    "qty": 2,
+    "material": "PETG",
+    "grams": 1.07,
+    "time": "4m 55s",
+    "size": [
+      23.5,
+      26,
+      5
+    ],
+    "longest": 26,
+    "wave": 11,
+    "support": false,
+    "file": "pouch-latch-arm",
+    "meshIds": [
+      "cart-hook"
+    ]
+  },
+  {
+    "id": "p-mount-foot",
+    "name": "Mount foot",
+    "goesIn": "Drone",
+    "qty": 4,
+    "material": "PETG",
+    "grams": 1.35,
+    "time": "11m 49s",
+    "size": [
+      14,
+      14,
+      20
+    ],
+    "longest": 20,
+    "wave": 12,
+    "support": false,
+    "file": "mount-foot",
+    "meshIds": [
+      "adapter-plate",
+      "drone-plate"
+    ]
+  },
+  {
+    "id": "p-mount-core",
+    "name": "Drone mount latch core",
+    "goesIn": "Drone",
+    "qty": 1,
+    "material": "PETG",
+    "grams": 70.48,
+    "time": "3h 18m 56s",
+    "size": [
+      124,
+      118,
+      16
+    ],
+    "longest": 124,
+    "wave": 12,
+    "support": false,
+    "strong": true,
+    "file": "drone-mount-latch-core",
+    "meshIds": [
+      "adapter-plate",
+      "drone-plate"
+    ]
+  },
+  {
+    "id": "p-latch-slide",
+    "name": "Latch slide",
+    "goesIn": "Drone",
+    "qty": 1,
+    "material": "PETG",
+    "grams": 12.59,
+    "time": "37m 4s",
+    "size": [
+      116,
+      24,
+      6
+    ],
+    "longest": 116,
+    "wave": 12,
+    "support": false,
+    "strong": true,
+    "file": "latch-slide",
+    "meshIds": [
+      "latch-slide",
+      "drone-slide"
+    ]
+  },
+  {
+    "id": "p-saddle-x10",
+    "name": "Saddle, Skydio X10",
+    "goesIn": "Drone",
+    "qty": 1,
+    "material": "PETG",
+    "grams": 27.12,
+    "time": "1h 6m 6s",
+    "size": [
+      124,
+      100,
+      8.6
+    ],
+    "longest": 124,
+    "wave": 12,
+    "support": false,
+    "file": "saddle-skydio-x10",
+    "meshIds": [
+      "drone-saddle",
+      "x10-saddle"
+    ]
+  },
+  {
+    "id": "p-saddle-m4td",
+    "name": "Saddle, DJI Matrice 4TD",
+    "goesIn": "Drone",
+    "qty": 1,
+    "material": "PETG",
+    "grams": 30.46,
+    "time": "1h 13m 53s",
+    "size": [
+      124,
+      112,
+      8.6
+    ],
+    "longest": 124,
+    "wave": 12,
+    "support": false,
+    "optional": true,
+    "file": "saddle-dji-matrice-4td",
+    "meshIds": [
+      "m4td-saddle"
+    ]
+  },
+  {
+    "id": "p-saddle-any",
+    "name": "Saddle, universal",
+    "goesIn": "Drone",
+    "qty": 1,
+    "material": "PETG",
+    "grams": 38.48,
+    "time": "1h 36m 32s",
+    "size": [
+      150,
+      120,
+      8.6
+    ],
+    "longest": 150,
+    "wave": 12,
+    "support": false,
+    "optional": true,
+    "file": "saddle-universal",
+    "meshIds": []
+  }
+]

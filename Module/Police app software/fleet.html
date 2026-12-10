@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#080b12">
+  <title>Fleet readiness | Aegis Field Approval</title>
+  <link rel="icon" href="../../public/apex.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+  <p class="notice"><b>Everything here is made up.</b> Stock, charge and positions are samples, and drone limits are published figures we have not tested.</p>
+  <header class="bar">
+    <a class="logo" href="./index.html" aria-label="Aegis Field Approval"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 28h-7.2L16 15.4 9.2 28H2Z" fill="currentColor"/><path d="M16 20.2 20.3 28h-8.6Z" fill="#ff6b2c"/></svg><span>Aegis Field Approval</span></a>
+    <nav class="links" id="links" aria-label="Pages"><a href="./index.html">Approve a launch</a><a href="./fleet.html" aria-current="page">Fleet readiness</a><a href="./build.html">Open modules</a><a href="./report.html">Report</a></nav>
+    <div class="side"><button type="button" class="theme">Daylight</button><a class="btn" href="./signin.html">Sign in</a><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 6h16M2 14h16"/></svg></button></div>
+  </header>
+  <div class="top"><img src="../../public/img/hero-dock.webp" alt="" width="1920" height="1080"><div class="wrap"><h1>Fleet readiness</h1><p class="lead">Use this at the start of a shift. It shows which modules could launch right now, and what to charge, replace or move before a call comes in.</p><div class="sum" id="sum"></div></div></div>
+  <main id="app" class="wrap" tabindex="-1">
+    <section class="card" aria-labelledby="h-alerts">
+      <h2 id="h-alerts">Fix before the next call</h2>
+      <ul class="checks" id="alerts" aria-live="polite"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="h-grid">
+      <h2 id="h-grid">What can launch <small id="today"></small></h2>
+      <p class="muted small"><b>Go</b> means the module can launch on that drone. <b>Warn</b> means it can, and the officer sees why. <b>Blocked</b> means the dock will refuse it. A module only flies on the drone at its own dock, so the other column shows what would happen if you moved it.</p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="h-grid"><table id="grid"></table></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-pair">
+      <h2 id="h-pair">Try a place and an emergency</h2>
+      <div class="two">
+        <div class="col tight">
+          <label class="field" for="pair-type">Module type<select id="pair-type"></select></label>
+          <div class="row">
+            <label class="field" for="pair-lat">Incident latitude<input id="pair-lat" inputmode="decimal" value="37.5560"></label>
+            <label class="field" for="pair-lon">Longitude<input id="pair-lon" inputmode="decimal" value="-121.9640"></label>
+          </div>
+          <div class="row"><button type="button" class="primary" id="pair-go">Recommend</button></div>
+        </div>
+        <div class="col tight" id="pair-out" aria-live="polite"><p class="muted">Scores time to scene, kit contents, weight margin and time on scene.</p></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-drones">
+      <h2 id="h-drones">What each drone is better at</h2>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="h-drones"><table id="drones"></table></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-kits">
+      <h2 id="h-kits">Light and standard kits</h2>
+      <p class="muted small">Each purpose comes in two weights, so a drone with little room still has something useful to carry. <a href="./build.html">Open the designs</a></p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="h-kits"><table id="kits"></table></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-rules">
+      <h2 id="h-rules">Agency rules</h2>
+      <p class="muted small">Mass, seating and every approval fault always block. An agency can only relax expiry and low charge, for example to use naloxone just past its date when nothing else is available. Below the warn floor, charge always blocks.</p>
+      <div class="row end">
+        <label class="field" for="pol-expiry">Expired module<select id="pol-expiry"><option value="block">Block</option><option value="warn">Warn</option></select></label>
+        <label class="field" for="pol-charge">Low charge<select id="pol-charge"><option value="block">Block</option><option value="warn">Warn</option></select></label>
+        <label class="field" for="pol-min">Minimum charge %<input id="pol-min" inputmode="numeric"></label>
+        <label class="field" for="pol-warn">Warn floor %<input id="pol-warn" inputmode="numeric"></label>
+        <button type="button" id="pol-save">Save rules</button>
+      </div>
+      <div id="pol-out" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-audit">
+      <h2 id="h-audit">Approval log</h2>
+      <div class="row"><button type="button" id="audit-verify">Check the log is unchanged</button><button type="button" id="audit-csv">Download CSV</button></div>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="h-audit"><table id="audit"></table></div>
+      <div id="audit-out" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="foot"><div class="wrap"><div><a class="logo" href="../../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 28h-7.2L16 15.4 9.2 28H2Z" fill="currentColor"/><path d="M16 20.2 20.3 28h-8.6Z" fill="#ff6b2c"/></svg><span>Apex Aerodynamics</span></a><p>A student engineering team. Aegis is our Conrad Challenge entry. Code is MIT and module hardware is CERN-OHL-P, so anyone can build on it.</p></div></div></footer>
+  <script type="module" src="./shell.js"></script>
+  <script type="module" src="./fleet-app.js"></script>
+</body>
+</html>

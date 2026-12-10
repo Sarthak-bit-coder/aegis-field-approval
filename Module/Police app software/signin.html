@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#080b12">
+  <title>Sign in | Aegis Field Approval</title>
+  <link rel="icon" href="../../public/apex.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+  <p class="notice"><b>Demo accounts.</b> Nothing is sent anywhere, and these pages never ask for a password.</p>
+  <header class="bar">
+    <a class="logo" href="./index.html" aria-label="Aegis Field Approval"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 28h-7.2L16 15.4 9.2 28H2Z" fill="currentColor"/><path d="M16 20.2 20.3 28h-8.6Z" fill="#ff6b2c"/></svg><span>Aegis Field Approval</span></a>
+    <nav class="links" id="links" aria-label="Pages"><a href="./index.html">Approve a launch</a><a href="./fleet.html">Fleet readiness</a><a href="./build.html">Open modules</a><a href="./report.html">Report</a></nav>
+    <div class="side"><button type="button" class="theme">Daylight</button><a class="btn" href="./signin.html">Sign in</a><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 6h16M2 14h16"/></svg></button></div>
+  </header>
+  <div class="top"><img src="../../public/img/hero-dock.webp" alt="" width="1920" height="1080"><div class="wrap"><h1>Sign in</h1><p class="lead">Your role decides what you can do. Only officers, responders and dispatchers can approve a launch.</p></div></div>
+  <main id="app" class="wrap" tabindex="-1">
+    <div class="narrow">
+      <section class="card" aria-labelledby="h-demo">
+        <h2 id="h-demo">Try a demo account</h2>
+        <div class="roles" id="demo"></div>
+      </section>
+      <section class="card" aria-labelledby="h-in">
+        <h2 id="h-in">Use an account you made here</h2>
+        <form id="signin" class="row end"><label class="field" for="id">ID<input id="id" autocomplete="off" required maxlength="20"></label><button class="primary">Sign in</button></form>
+        <div id="signin-out" aria-live="polite"></div>
+        <p>No account yet? <a href="./signup.html">Sign up</a></p>
+      </section>
+      <p class="muted small">A real version would send you to your agency's own sign-in, with a second step such as a security key, and Aegis would never see your password.</p>
+    </div>
+  </main>
+  <footer class="foot"><div class="wrap"><div><a class="logo" href="../../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 28h-7.2L16 15.4 9.2 28H2Z" fill="currentColor"/><path d="M16 20.2 20.3 28h-8.6Z" fill="#ff6b2c"/></svg><span>Apex Aerodynamics</span></a><p>A student engineering team. Aegis is our Conrad Challenge entry. Code is MIT and module hardware is CERN-OHL-P, so anyone can build on it.</p></div></div></footer>
+  <script type="module" src="./shell.js"></script>
+  <script type="module" src="./account-app.js"></script>
+</body>
+</html>

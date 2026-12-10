@@ -1,0 +1,94 @@
+{
+  "spec": 1,
+  "modules": [
+    {
+      "folder": "modules/bleed-control-light",
+      "type": "BLD",
+      "kit": "light",
+      "name": "Bleed control, light",
+      "author": "Sarthak-bit-coder",
+      "grams": 186,
+      "fits": [
+        "X10-1"
+      ]
+    },
+    {
+      "folder": "modules/bleed-control-standard",
+      "type": "BLD",
+      "kit": "standard",
+      "name": "Bleed control, standard",
+      "author": "Sarthak-bit-coder",
+      "grams": 231,
+      "fits": [
+        "X10-1"
+      ]
+    },
+    {
+      "folder": "modules/cold-exposure-blanket",
+      "type": "HYP",
+      "kit": "standard",
+      "name": "Cold exposure blanket",
+      "author": "Sarthak-bit-coder",
+      "grams": 214,
+      "fits": [
+        "X10-1"
+      ]
+    },
+    {
+      "folder": "modules/communications-light",
+      "type": "COM",
+      "kit": "light",
+      "name": "Communications, light",
+      "author": "Sarthak-bit-coder",
+      "grams": 188,
+      "fits": [
+        "X10-1"
+      ]
+    },
+    {
+      "folder": "modules/communications-standard",
+      "type": "COM",
+      "kit": "standard",
+      "name": "Communications, standard",
+      "author": "Sarthak-bit-coder",
+      "grams": 254,
+      "fits": [
+        "X10-1"
+      ]
+    },
+    {
+      "folder": "modules/flotation-light",
+      "type": "FLT",
+      "kit": "light",
+      "name": "Flotation, light",
+      "author": "Sarthak-bit-coder",
+      "grams": 262,
+      "fits": [
+        "X10-1"
+      ]
+    },
+    {
+      "folder": "modules/overdose-response-light",
+      "type": "NAL",
+      "kit": "light",
+      "name": "Overdose response, light",
+      "author": "Sarthak-bit-coder",
+      "grams": 158,
+      "fits": [
+        "X10-1",
+        "M4TD-1"
+      ]
+    },
+    {
+      "folder": "modules/overdose-response-standard",
+      "type": "NAL",
+      "kit": "standard",
+      "name": "Overdose response, standard",
+      "author": "Sarthak-bit-coder",
+      "grams": 196,
+      "fits": [
+        "X10-1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "note": "One list for the page, the server function and the dock firmware. A code may only be added here; policy says which ones an agency may set to warn.",
+  "codes": {
+    "mass":           { "policy": "block", "text": "Cartridge is heavier than this drone may carry" },
+    "expiry":         { "policy": "agency", "text": "Passport is past its expiry month" },
+    "charge":         { "policy": "agency", "text": "Cartridge battery is below the minimum charge" },
+    "seat":           { "policy": "block", "text": "Cartridge is not seated on the pogo pins" },
+    "tag":            { "policy": "block", "text": "NFC tag is missing, blank or for another module" },
+    "weigh":          { "policy": "block", "text": "Load cell weight does not match the passport" },
+    "token_forged":   { "policy": "block", "text": "Approval signature does not match" },
+    "token_expired":  { "policy": "block", "text": "Approval is past its expiry time" },
+    "token_replayed": { "policy": "block", "text": "Approval was already used" },
+    "token_wrong":    { "policy": "block", "text": "Approval is for another module, drone or incident" },
+    "overlap":        { "policy": "block", "text": "Another mechanism is still moving" },
+    "jam":            { "policy": "block", "text": "A mechanism did not reach its end stop in time" },
+    "brownout":       { "policy": "block", "text": "A rail dropped below its minimum voltage" },
+    "no_cartridge":   { "policy": "block", "text": "No cartridge of the wanted type is in the carousel" },
+    "link_lost":      { "policy": "block", "text": "Link to the relay is down" },
+    "clock_unknown":  { "policy": "block", "text": "Dock has no trusted time, so expiry and token times cannot be checked" }
+  }
+}

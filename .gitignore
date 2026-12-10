@@ -1,0 +1,12 @@
+﻿node_modules/
+dist/
+test-results/
+playwright-report/
+shots/
+.impeccable/live/*
+!.impeccable/live/config.json
+
+.vercel
+.env*
+approval-log.jsonl
+dist-officer/

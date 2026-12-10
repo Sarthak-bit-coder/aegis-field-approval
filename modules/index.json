@@ -1,0 +1,17 @@
+{
+  "spec": 1,
+  "modules": [
+    {
+      "file": "example-hypothermia.json",
+      "type": "HYP",
+      "name": "Cold exposure blanket",
+      "author": "Sarthak-bit-coder",
+      "spec": 1,
+      "grams": 227,
+      "weightClass": "standard",
+      "drones": [
+        "X10-1"
+      ]
+    }
+  ]
+}

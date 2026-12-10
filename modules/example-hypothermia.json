@@ -1,0 +1,15 @@
+{
+  "spec": 1,
+  "type": "HYP",
+  "name": "Cold exposure blanket",
+  "author": "Sarthak-bit-coder",
+  "license": "CERN-OHL-P-2.0",
+  "contents": ["foil rescue blanket, about 50 g", "printed instruction card"],
+  "kit": "standard",
+  "keywords": ["hypothermia", "freezing", "exposure"],
+  "research": "Cold exposure: a foil blanket slows heat loss until crews arrive. Unverified, bench example only.",
+  "payloadG": 60,
+  "reference": "Space_blanket",
+  "replaces": "NAL-01",
+  "modules": [{ "id": "HYP-01", "expires": "2029-05", "charge": 90, "lot": "DEMO-HYP-01", "agency": "Example PD (made up)" }]
+}

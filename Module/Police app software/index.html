@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#080b12">
+  <title>Approve a launch | Aegis Field Approval</title>
+  <link rel="icon" href="../../public/apex.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+  <p class="notice"><b>Everything here is made up.</b> No real calls, drones or dispatch system. In an emergency, call 911.</p>
+  <header class="bar">
+    <a class="logo" href="./index.html" aria-label="Aegis Field Approval"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 28h-7.2L16 15.4 9.2 28H2Z" fill="currentColor"/><path d="M16 20.2 20.3 28h-8.6Z" fill="#ff6b2c"/></svg><span>Aegis Field Approval</span></a>
+    <nav class="links" id="links" aria-label="Pages"><a href="./index.html" aria-current="page">Approve a launch</a><a href="./fleet.html">Fleet readiness</a><a href="./build.html">Open modules</a><a href="./report.html">Report</a></nav>
+    <div class="side"><button type="button" class="theme">Daylight</button><a class="btn" href="./signin.html">Sign in</a><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 6h16M2 14h16"/></svg></button></div>
+  </header>
+  <div class="top"><img src="../../public/img/hero-module.webp" alt="" width="1920" height="1080"><div class="wrap"><h1>Approve a launch</h1><p class="lead">Read the call, check the module and sign. Nothing leaves the dock until you do.</p></div></div>
+  <main id="app" class="wrap" tabindex="-1">
+    <div class="hint" id="hint"></div>
+    <section class="card" aria-labelledby="h-call">
+      <h2 id="h-call">1. Incoming call</h2>
+      <div class="two wide-left">
+        <div class="map" id="map"></div>
+        <div class="col tight">
+          <div class="calls" role="group" aria-label="Calls" id="samples"></div>
+          <label class="field" for="call-text">What the caller said. Edit it to try your own.<textarea id="call-text" rows="3" maxlength="1000"></textarea></label>
+          <div class="row">
+            <label class="field" for="lat">Latitude<input id="lat" inputmode="decimal"></label>
+            <label class="field" for="lon">Longitude<input id="lon" inputmode="decimal"></label>
+          </div>
+          <label class="tick"><input type="checkbox" id="use-web" checked> Use live weather and map data</label>
+          <button type="button" class="primary wide" id="analyse">Get suggestion</button>
+        </div>
+      </div>
+      <details><summary>What live data shares</summary><p class="muted small">It sends this location, rounded to about 110 m, to Open-Meteo (weather) and OpenStreetMap (map), and asks Wikipedia for reference text. The call AI runs on this device, so the call text stays here unless you press Ask for an AI second opinion. Turn live data off to stay offline.</p></details>
+    </section>
+
+    <ol class="chain" id="chain" aria-label="From the call to the approval"></ol>
+
+    <div class="desk">
+      <div class="col">
+        <section class="card" aria-labelledby="h-ai">
+          <h2 id="h-ai">2. Choose the module <small>the officer decides</small></h2>
+          <div id="ai" aria-live="polite"><p class="muted">Pick a call, then press Get suggestion.</p></div>
+          <div id="second-out" aria-live="polite"></div>
+          <div id="reference"></div>
+          <p class="muted small">Keyword rules read the call first, then an AI we trained gives a second reading. On 100 made-up calls that were not used to train either one, the two together were right on 48 of the 80 that needed a module, left 32 to the officer and were never wrong. Claude wrote those calls, and real ones are messier.</p>
+        </section>
+      </div>
+      <div class="col">
+        <section class="card" aria-labelledby="h-mod">
+          <h2 id="h-mod">3. Drone and module</h2>
+          <div id="mod" aria-live="polite"><p class="muted">Passports are checked after a suggestion.</p></div>
+        </section>
+        <section class="card" aria-labelledby="h-ctx">
+          <h2 id="h-ctx">Flight conditions</h2>
+          <div id="ctx" aria-live="polite"><p class="muted">Weather and map data load with the suggestion.</p></div>
+        </section>
+      </div>
+      <section class="card launch" aria-labelledby="h-nfc">
+        <h2 id="h-nfc">4. Scan the module tag</h2>
+        <p class="muted small" id="nfc-note">Scanning opens once a module is ready.</p>
+        <div class="row"><button type="button" id="scan" disabled>Scan tag with phone</button><button type="button" id="write" disabled>Write tag</button></div>
+        <div class="row" role="group" aria-label="Simulated scans"><button type="button" id="sim-ok" disabled>Simulate right tag</button><button type="button" id="sim-bad" disabled>Simulate wrong tag</button></div>
+        <div id="nfc" aria-live="polite"></div>
+        <h2 id="h-ok">5. Approve the launch</h2>
+        <div class="row">
+          <label class="field" for="officer">Officer ID<input id="officer" autocomplete="off" maxlength="31" placeholder="badge number"></label>
+          <label class="field" for="role">Role<select id="role"><option>Police officer</option><option>First responder</option><option>Dispatcher</option></select></label>
+        </div>
+        <p class="small" id="need" aria-live="polite"></p>
+        <button type="button" class="primary wide" id="approve" disabled>Approve launch</button>
+        <button type="button" class="wide" id="reject" disabled>Reject</button>
+        <div id="tok" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <div class="two wide-left">
+      <section class="card" aria-labelledby="h-dock">
+        <h2 id="h-dock">6. Dock sequence <small>simulated</small></h2>
+        <div id="dock" aria-live="polite"><p class="muted">Runs after approval: carousel, lift, tag, scale, token, release.</p></div>
+      </section>
+      <section class="card" aria-labelledby="h-log">
+        <h2 id="h-log">Event log</h2>
+        <ol class="log" id="log" aria-live="polite" tabindex="0" aria-label="Events for this call"></ol>
+        <div class="row"><button type="button" id="restart">Start over</button></div>
+      </section>
+    </div>
+
+    <div class="two">
+      <section class="card" aria-labelledby="h-relay">
+        <h2 id="h-relay">Signing relay <small>optional, for the bench</small></h2>
+        <details>
+          <summary>Connect a relay</summary>
+          <p class="muted small">The relay holds the signing key and the approval log, so this page cannot forge either. Start it with <span class="mono inline">node firmware/relay/relay.mjs</span> and paste the access code it prints.</p>
+          <div class="row end">
+            <label class="field" for="relay-url">Address<input id="relay-url" value="http://localhost:8787" inputmode="url" autocomplete="off"></label>
+            <label class="field" for="relay-code">Access code<input id="relay-code" type="password" autocomplete="off"></label>
+            <button type="button" id="relay-go">Connect</button>
+          </div>
+          <div id="relay-out" aria-live="polite"></div>
+        </details>
+      </section>
+      <section class="card" aria-labelledby="h-reg">
+        <h2 id="h-reg">Plug in a module</h2>
+        <details>
+          <summary>Add a new module type</summary>
+          <p class="muted small">Needs keywords, a research note, a payload mass, a passport, and the passport it replaces, because the five carousel slots are full. <a href="./build.html">See the open modules</a></p>
+          <label class="field" for="shared">Examples<select id="shared"></select></label>
+          <label class="field" for="reg-json">Module definition (JSON)<textarea id="reg-json" class="code" rows="9" spellcheck="false"></textarea></label>
+          <button type="button" id="add-module">Add module</button>
+          <div id="reg-out" aria-live="polite"></div>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer class="foot"><div class="wrap"><div><a class="logo" href="../../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 28h-7.2L16 15.4 9.2 28H2Z" fill="currentColor"/><path d="M16 20.2 20.3 28h-8.6Z" fill="#ff6b2c"/></svg><span>Apex Aerodynamics</span></a><p>A student engineering team. Aegis is our Conrad Challenge entry. Code is MIT and module hardware is CERN-OHL-P, so anyone can build on it.</p></div></div></footer>
+  <script type="module" src="./shell.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

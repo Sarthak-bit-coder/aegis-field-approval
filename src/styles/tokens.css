@@ -1,0 +1,9 @@
+/* Shared look for every Apex and Aegis page. The rules for using these are in DESIGN.md. Import this file; do not copy the values. */
+@font-face { font-family: Inter; src: url('/fonts/InterVariable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root {
+  --night: #080b12; --night-2: #121722; --night-line: #2a3140; --snow: #f4f6f9; --fog: #a7b0c0;
+  --paper: #f4f5f7; --card: #fff; --ink: #10141d; --slate: #555e6e; --line: #d9dde4;
+  --go: #ff6b2c; --go-hover: #ff8550; --go-ink: #b63d08; --on-go: #14100d; /* orange as text on light grounds: 5:1 */
+  --good: #4fd07e; --bad: #ff8a80;
+  --pad: clamp(20px, 4vw, 56px); --r: 18px; --pill: 999px; --ease: cubic-bezier(.2, .7, .2, 1);
+}
