@@ -13,4 +13,4 @@ export const store = {
 let auth, robot;
 /** Made on first use. With no secret this throws, so a badly set up site stays shut. */
 export const hosted = () => (auth ??= createAuth({ store, secret: process.env.SESSION_SECRET }));
-export const bot = () => (robot ??= createBot({ store, auth: hosted(), secret: process.env.SESSION_SECRET, site: `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` }));
+export const bot = () => (robot ??= createBot({ store, auth: hosted(), secret: process.env.SESSION_SECRET, site: `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "aegis-field-approval.vercel.app"}` }));
