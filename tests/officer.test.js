@@ -8,6 +8,13 @@ import { mapSvg, project, shapesFor } from '../Module/Police app software/map.js
 import { designFor, openModules } from '../Module/Police app software/open-modules.js';
 import { compare, readCall } from '../Module/Police app software/call-ai.js';
 import { readFileSync } from 'node:fs';
+import { PHONE_CALLS, summarise } from '../Module/Police app software/phone.js';
+import { KNOWN, MOUNT_G, addDrone, allDrones, known, lookUp, makeDrone, myDrones, removeDrone, roomFor } from '../Module/Police app software/my-drones.js';
+import { Flight, LINKS, linkFor } from '../Module/Police app software/drone-link.js';
+import { matchFleet, stock } from '../Module/Police app software/fleet.js';
+import { assess } from '../Module/Police app software/model.js';
+import { TYPES as ALL_TYPES } from '../src/practice/logic.js';
+import { cleanSpec, handle as lookupHandle } from '../api/drone-lookup.js';
 import { parseTerrain } from '../Module/Police app software/web.js';
 
 const store = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };
@@ -105,4 +112,79 @@ test('call AI: a failed load leaves the keyword rules working, and the next call
   assert.equal(await readCall('hello', async () => { throw new Error('offline'); }), null);
   const r = await readCall('My son cut his arm, blood is spurting everywhere at 12 Oak Street', weights);
   assert.equal(r.moduleHint, 'BLD'); assert.equal(r.location, '12 Oak Street'); assert.equal(r.decides, false);
+});
+
+test('phone: each practice call ends in a summary that matches what the caller said', async () => {
+  const want = { 'TEL-5001': ['NAL', '1420 Oak Street'], 'TEL-5002': ['BLD', null] };
+  for (const c of PHONE_CALLS) {
+    const text = c.lines.join(' '), said = assess({ text }), sum = Object.fromEntries(summarise(c, text, said, await readCall(text, weights), ALL_TYPES)), [type, place] = want[c.id];
+    assert.equal(said.type, type); assert.equal(sum['Keyword rules'], ALL_TYPES[type]); assert.match(sum.Place, place ? new RegExp(place) : /Ask the caller/);
+    assert.match(c.from, /555-01\d\d$/, 'a number kept for fiction');
+  }
+  const off = Object.fromEntries(summarise(PHONE_CALLS[0], 'hello', assess({ text: 'hello' }), null, ALL_TYPES));
+  assert.match(off['Keyword rules'], /person chooses/); assert.equal(off.People, 'Nothing heard yet');
+});
+
+const mine = { name: 'DJI Matrice 350 RTK', massG: '6470', mtowG: '9200', payloadG: '960', speedMs: '23', hoverMin: '55', maxWindMs: '12', lat: '37.55', lon: '-121.97', dock: 'dock-01', link: 'dji', url: 'https://enterprise.dji.com/x', confirmed: true, by: 'badge-1' };
+test('own drones: nothing joins without a person confirming, and the room for a module is worked out, not typed', () => {
+  assert.match(makeDrone({ ...mine, confirmed: false }).errors[0], /tick the box/);
+  assert.ok(makeDrone({}).errors.length >= 8);
+  assert.match(makeDrone({ ...mine, mtowG: 6000 }).errors[0], /more than the weight/);
+  const { drone } = makeDrone(mine);
+  assert.equal(drone.limitG, 960 - MOUNT_G); assert.match(drone.src, /badge-1/);
+  assert.equal(makeDrone({ ...mine, payloadG: '' }).drone.limitG, 9200 - 6470 - MOUNT_G);
+  assert.equal(makeDrone({ ...mine, url: 'javascript:alert(1)' }).drone.url, '');
+});
+
+test('own drones: saved, recommended on a call, refused when too small, and an edited limit in storage does nothing', () => {
+  const l = store(); assert.equal(addDrone(mine, l).drone.id, 'OWN-1'); assert.match(addDrone(mine, l).errors[0], /already/);
+  const best = matchFleet({ type: 'FLT', at: { lat: 37.551, lon: -121.97 } }, stock(), allDrones(l), undefined, '2026-12-10').best;
+  assert.equal(best.drone, 'OWN-1'); assert.equal(best.module, 'FLT-01'); // too heavy for both of ours
+  const raw = JSON.parse(l.getItem('aegis.drones.v1')); raw[0].limitG = 99999; l.setItem('aegis.drones.v1', JSON.stringify([...raw, { id: 'X', name: 'bad' }, null]));
+  assert.equal(myDrones(l).length, 1); assert.equal(myDrones(l)[0].limitG, 960 - MOUNT_G);
+  addDrone({ ...mine, name: 'Parrot ANAFI USA', massG: 500, mtowG: 644, payloadG: '' }, l);
+  const small = matchFleet({ type: 'NAL' }, stock(), allDrones(l).filter((d) => d.id === 'OWN-2'), undefined, '2026-12-10');
+  assert.equal(small.best, null); assert.ok(small.refused.every((r) => r.reasons.includes('mass')));
+  removeDrone('OWN-1', l); assert.deepEqual(myDrones(l).map((d) => d.id), ['OWN-2']);
+});
+
+test('drone lookup: our list first, then the server, and no key is said plainly', async () => {
+  assert.equal(known('matrice 30t').name, 'DJI Matrice 30T'); assert.equal(known('dji'), null);
+  for (const k of KNOWN) { assert.match(k.url, /^https:/); if (k.massG) assert.ok(Number.isFinite(roomFor(k))); }
+  assert.equal((await lookUp('M400 x', async () => resp({}, false, 503))).spec, undefined);
+  assert.match((await lookUp('Some Drone', async () => resp({}, false, 404))).reason, /not set up/);
+  assert.equal((await lookUp('Some Drone', async () => resp({ spec: { massG: 1 } }))).how, 'ai');
+});
+
+test('drone lookup server: keeps numbers in range, refuses odd names, and never runs without a key', async () => {
+  assert.equal((await lookupHandle({ name: 'X10' }, {})).status, 503);
+  for (const name of ['', 'a', 'x'.repeat(41), '<script>', 5]) assert.equal((await lookupHandle({ name }, { ANTHROPIC_API_KEY: 'k' })).status, 400);
+  const c = cleanSpec('Here: {"massG": 900, "mtowG": "2 kg", "speedMs": 900, "url": "javascript:x", "evil": 1}', 'Z');
+  assert.equal(c.massG, 900); assert.equal(c.mtowG, null); assert.equal(c.speedMs, null); assert.equal(c.url, ''); assert.equal(c.evil, undefined);
+  assert.equal(cleanSpec('no idea', 'Z'), null); assert.equal(cleanSpec('{"massG":null}', 'Z'), null);
+  let sent; const reply = (stop_reason) => async (_, o) => { sent = JSON.parse(o.body); return resp({ stop_reason, content: [{ type: 'text', text: '{"massG": 900}' }] }); };
+  assert.equal((await lookupHandle({ name: 'Autel EVO Max 4T' }, { ANTHROPIC_API_KEY: 'k' }, reply('end_turn'))).json.spec.massG, 900);
+  assert.equal(sent.tools[0].name, 'web_search');
+  assert.equal((await lookupHandle({ name: 'Autel EVO Max 4T' }, { ANTHROPIC_API_KEY: 'k' }, reply('pause_turn'))).status, 502);
+});
+
+test('flight buttons: only after an approval, only in order, and release needs a clear spot and an open time window', () => {
+  const to = { lat: 37.55, lon: -121.97 };
+  assert.throws(() => new Flight({ link: 'dji', to, approved: false, drop: () => true }), /approve/);
+  for (const link of Object.keys(LINKS)) {
+    let drops = 0; const f = new Flight({ link, to, approved: true, drop: () => ++drops === 1 });
+    assert.equal(f.press('release', { clear: true }).ok, false); assert.equal(f.press('send').ok, false);
+    assert.equal(f.press('arm').ok, true); assert.match(f.press('send').sent, /37\.55/);
+    assert.match(f.press('release').why, /tick the box/); assert.equal(drops, 0);
+    assert.equal(f.press('release', { clear: true }).ok, true); assert.equal(f.press('release', { clear: true }).ok, false); assert.equal(drops, 1);
+  }
+  const late = new Flight({ link: 'hand', to, approved: true, drop: () => false }); late.press('arm'); late.press('send');
+  assert.match(late.press('release', { clear: true }).why, /time ran out/); assert.equal(late.next, null);
+  assert.equal(linkFor({ id: 'X10-1' }), 'skydio'); assert.equal(linkFor({ id: 'OWN-1', link: 'parrot' }), 'parrot');
+});
+
+test('flying a Lite module: no drop in the air, only a landed hand-over after the tick', () => {
+  const f = new Flight({ link: 'dji', to: { lat: 37.5, lon: -121.9 }, approved: true, lite: true, drop: () => assert.fail('a Lite module has no latch') });
+  f.press('arm'); f.press('send');
+  assert.match(f.press('release').why, /landed/); assert.match(f.press('release', { clear: true }).sent, /^Nothing/); assert.equal(f.next, null);
 });

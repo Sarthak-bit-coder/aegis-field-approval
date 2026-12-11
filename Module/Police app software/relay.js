@@ -5,8 +5,8 @@ export const relay = () => link;
 
 const okUrl = (s) => { try { const u = new URL(s); return u.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(u.hostname) ? u.origin : null; } catch { return null; } };
 
-async function call(to, path, body) {
-  const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 8000);
+async function call(to, path, body, ms = 8000) {
+  const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ms);
   try {
     const r = await fetch(to.url + path, { method: body ? 'POST' : 'GET', signal: ac.signal, headers: { authorization: `Bearer ${to.code}`, ...(body && { 'content-type': 'application/json' }) }, ...(body && { body: JSON.stringify(body) }) });
     const j = await r.json().catch(() => ({}));
@@ -26,5 +26,6 @@ export async function connect(url, code) {
 export const disconnect = () => { link = null; };
 export const state = () => call(link, '/state');
 export const audit = () => call(link, '/audit').then((r) => r.rows);
-export const approve = (x) => call(link, '/approve', x).then((r) => r.result);
+export const approve = (x) => call(link, '/approve', x, 250000) // a real dock answers when its swap is done
+  .then((r) => r.result);
 export const reject = (x) => call(link, '/reject', x);

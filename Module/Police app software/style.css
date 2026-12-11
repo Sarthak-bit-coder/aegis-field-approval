@@ -101,6 +101,21 @@ summary { cursor: pointer; min-height: 44px; display: flex; align-items: center;
 .map .dock { fill: var(--text); stroke: var(--panel); stroke-width: 3; }
 .map text { font: 600 13px Inter, sans-serif; fill: var(--text); stroke: var(--well); stroke-width: 4; paint-order: stroke; }
 
+/* Carousel */
+.turn:not([hidden]) { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 18px; align-items: center; margin-bottom: 14px; } @media (max-width: 520px) { .turn:not([hidden]) { grid-template-columns: minmax(0, 1fr); } }
+.carousel { width: 100%; max-width: 220px; display: block; } .carousel text { fill: var(--text); font-size: 10.5px; font-weight: 650; text-anchor: middle; } .carousel .n { font-size: 9px; font-weight: 450; }
+.carousel .plate { fill: var(--well); stroke: var(--edge); } .carousel .lift { fill: none; stroke: var(--mute); stroke-dasharray: 4 4; } .carousel .hub { fill: var(--edge); }
+.carousel .cup circle { fill: var(--card); stroke: var(--mute); } .carousel .cup.on circle { stroke: var(--accent); stroke-width: 4; } .carousel .cup.empty { opacity: .55; }
+.carousel .ring, .carousel .upright { transition: transform 1.6s var(--ease); } .carousel .ring { transform: rotate(var(--turn)); } .carousel .upright { transform: rotate(calc(-1 * var(--turn))); }
+@media (prefers-reduced-motion: reduce) { .carousel .ring, .carousel .upright { transition: none; } }
+
+/* Phone call and added drones */
+.card .said { display: grid; gap: 8px; align-content: start; } .said li { background: var(--well); border: 1px solid var(--edge); border-radius: 14px 14px 14px 4px; padding: 10px 14px; width: fit-content; max-width: 100%; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 0; } .facts dt { color: var(--mute); } .facts dd { margin: 0; font-weight: 550; overflow-wrap: anywhere; } .facts dd::first-letter { text-transform: uppercase; }
+#phone .two[hidden] { display: none; }
+#own { display: grid; gap: 14px; } #own > div:empty { display: none; } #summary h3 { margin-bottom: 8px; }
+.form3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } @media (max-width: 760px) { .form3 { grid-template-columns: minmax(0, 1fr); } }
+
 /* States */
 .pill { display: inline-block; font-size: .8125rem; font-weight: 650; line-height: 1.35; padding: 2px 10px; border-radius: 99px; margin-right: 8px; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); }
 .pill.ok { --c: var(--ok); } .pill.bad { --c: var(--no); } .pill.warn { --c: var(--warn); }

@@ -50,6 +50,27 @@
       <div class="scroll" tabindex="0" role="region" aria-labelledby="h-drones"><table id="drones"></table></div>
     </section>
 
+    <section class="card" aria-labelledby="h-own">
+      <h2 id="h-own">Add your own drone</h2>
+      <p class="muted small">Type its name and look it up. Nothing is saved until you check the figures against the maker's page and confirm them. Then it joins every recommendation in this browser.</p>
+      <div id="own-list"></div>
+      <form id="own" novalidate>
+        <div class="row end"><label class="field" for="own-name">Drone name<input id="own-name" autocomplete="off" maxlength="40" list="own-known" placeholder="DJI Matrice 30T"></label><datalist id="own-known"></datalist><button type="button" class="primary" id="own-find">Look it up</button></div>
+        <div id="own-found" aria-live="polite"></div>
+        <div class="form3" id="own-fields"></div>
+        <div class="form3">
+          <label class="field" for="own-lat">Kept at, latitude<input id="own-lat" inputmode="decimal" value="37.5503"></label>
+          <label class="field" for="own-lon">Longitude<input id="own-lon" inputmode="decimal" value="-121.9700"></label>
+          <label class="field" for="own-dock">Loads at<select id="own-dock"></select></label>
+          <label class="field" for="own-link">Flown with<select id="own-link"></select></label>
+          <label class="field" for="own-url">Where the figures came from<input id="own-url" inputmode="url" autocomplete="off" placeholder="https://"></label>
+        </div>
+        <label class="tick"><input type="checkbox" id="own-ok"> I checked these figures against the maker's page</label>
+        <div class="row"><button type="submit">Add this drone</button></div>
+        <div id="own-out" aria-live="polite"></div>
+      </form>
+    </section>
+
     <section class="card" aria-labelledby="h-kits">
       <h2 id="h-kits">Light and standard kits</h2>
       <p class="muted small">Each purpose comes in two weights, so a drone with little room still has something useful to carry. <a href="./build.html">Open the designs</a></p>

@@ -8,6 +8,7 @@ export const GROUPS = [
   ['Open source', [
     [MODULES_REPO, 'aegis-modules', 'Module designs and which drones fit'],
     [EXPLORER, 'aegis-explorer', 'The dock, firmware, app and 3D parts'],
+    ['https://github.com/Sarthak-bit-coder/aegis-field-approval', 'aegis-field-approval', 'This officer app on its own'],
     [`${MODULES_REPO}/blob/main/spec/MODULE-SPEC-v1.md`, 'Module Spec v1', 'The rules every module follows'],
     [`${MODULES_REPO}/issues/new/choose`, 'Suggest a module', 'An idea is enough. Needs a GitHub account'],
   ]],

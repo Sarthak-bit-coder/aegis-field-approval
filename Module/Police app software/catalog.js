@@ -31,8 +31,13 @@ export const KITS = {
     standard: { payloadG: S.payloadG.FLT, has: 'a full flotation aid', lacks: '', src: 'ballast estimate' } },
 };
 
+/**
+ * The Lite module: an open basket, a tag and a strap. It has no battery, board or latch, so it cannot be armed and cannot drop anything:
+ * the drone lands and a person opens the strap. 68 g from the slicer and estimates (cad/DRONE-FIT.md), never weighed.
+ */
+export const LITE_G = 68;
 /** A light and a standard kit use the same box and pouch frame. Only the contents differ. */
-export const kitMassG = (type, kit) => Math.round(shellG + elecG + KITS[type][kit].payloadG);
+export const kitMassG = (type, kit, lite = false) => Math.round((lite ? LITE_G : shellG + elecG) + KITS[type][kit].payloadG);
 /** A label worked out from the grams, never a check: a typed label must not be able to overrule the scale. */
 export const weightClass = (grams, drones = DRONES) => (grams < Math.min(...drones.map((d) => d.limitG)) ? 'light' : 'standard');
 
@@ -41,14 +46,14 @@ const EXTRA = { 'BLD-01': 'light', 'NAL-01': 'light', 'NAL-02': 'light', 'COM-01
 const DOCK2 = [
   { id: 'BLD-11', type: 'BLD', kit: 'light', expires: '2028-08', charge: 94 },
   { id: 'NAL-11', type: 'NAL', kit: 'light', expires: '2027-11', charge: 97 },
-  { id: 'NAL-12', type: 'NAL', kit: 'light', expires: '2027-03', charge: 89 },
+  { id: 'NAL-12', type: 'NAL', kit: 'light', expires: '2027-03', lite: true },
   { id: 'COM-11', type: 'COM', kit: 'light', expires: '2030-06', charge: 91 },
-  { id: 'NAL-13', type: 'NAL', kit: 'light', expires: '2028-02', charge: 96 }, // the new mount leaves the 4TD too little room for any of these, so the app refuses them all
+  { id: 'NAL-13', type: 'NAL', kit: 'light', expires: '2028-02', lite: true }, // the two Lite ones are all the 4TD has room for
 ];
 const stamp = (m) => ({ lot: `DEMO-${m.id}`, agency: 'Example PD (made up)', ...m });
 
 /** Every cartridge in the fleet now. A function, because a plugged-in module changes dock 1's list. */
 export const stock = () => [
   ...MODULES.map((m) => { const kit = m.kit ?? EXTRA[m.id] ?? 'standard'; return stamp({ ...m, dock: 'dock-01', kit, ...(KITS[m.type] && { grams: kitMassG(m.type, kit) }) }); }),
-  ...DOCK2.map((m) => stamp({ ...m, dock: 'dock-02', seated: true, grams: kitMassG(m.type, m.kit) })),
+  ...DOCK2.map((m) => stamp({ ...m, dock: 'dock-02', seated: !m.lite, charge: m.charge ?? null, grams: kitMassG(m.type, m.kit, m.lite) })),
 ];

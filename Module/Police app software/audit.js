@@ -17,11 +17,13 @@ export const memoryStore = () => { let rows = []; return { get: () => rows, set:
 // Lot and agency are only in the hash when the entry has them, so logs written before they existed still check out.
 const body = (e) => JSON.stringify([e.at, e.sub, e.incident, e.module, e.drone, e.result, e.reasons, e.warns, e.prev, ...(e.lot || e.agency ? [e.lot ?? '', e.agency ?? ''] : [])]);
 
-/** result: 'approved' | 'rejected' | 'refused'. reasons: codes that blocked it. warns: codes that were allowed with a warning. */
+/** armed, sent and released are the three flight buttons, simulated for now (drone-link.js). */
+const RESULTS = ['requested', 'approved', 'rejected', 'refused', 'armed', 'sent', 'released'];
+/** result: one of RESULTS. reasons: codes that blocked it. warns: codes that were allowed with a warning. */
 export const appendAudit = (store, e) => (store.lock ? store.lock(() => append(store, e)) : append(store, e));
 async function append(store, { at = new Date().toISOString(), sub, incident, module, drone, result, reasons = [], warns = [], lot, agency }) {
   if (!sub || !String(sub).trim()) throw new Error('an officer id is required');
-  if (!['requested', 'approved', 'rejected', 'refused'].includes(result)) throw new Error('result must be requested, approved, rejected or refused');
+  if (!RESULTS.includes(result)) throw new Error(`result must be one of ${RESULTS.join(', ')}`);
   const rows = store.get(), prev = rows.length ? rows.at(-1).hash : '';
   const e = { at, sub: String(sub).trim(), incident, module, drone, result, reasons, warns, ...(lot && { lot }), ...(agency && { agency }), prev };
   e.hash = await sha(body(e));

@@ -20,7 +20,7 @@ export class SimDock {
   /** Fill the five slots. A cartridge seen before keeps its memory of used approvals. */
   load(modules) {
     this.slots = modules.slice(0, 5);
-    for (const m of this.slots) if (!this.cartridges.has(m.id)) this.cartridges.set(m.id, new Cartridge(m.id, this.cartridgeKey));
+    for (const m of this.slots) if (!m.lite && !this.cartridges.has(m.id)) this.cartridges.set(m.id, new Cartridge(m.id, this.cartridgeKey));
   }
   msg(type, body) { return { v: 1, type, dock: this.id, seq: ++this.seq, ...body }; }
   fault(code, detail) { return this.msg('fault', { code, detail, recoverable: true }); }
@@ -33,7 +33,7 @@ export class SimDock {
     return this.slots.flatMap((m, slot) => {
       if (!m) return [];
       const r = checkPair(m, this.drone, this.policy, this.today());
-      return [this.msg('passport', { slot, module: m.id, moduleType: m.type, drone: this.drone.id, grams: m.grams, expires: m.expires, charge: m.charge, seated: !!m.seated,
+      return [this.msg('passport', { slot, module: m.id, moduleType: m.type, drone: this.drone.id, grams: m.grams, expires: m.expires, charge: m.charge, seated: !!m.seated, ...(m.lite && { lite: true }),
         kit: m.kit, lot: m.lot, agency: m.agency, checks: r.checks.map(({ code, ok, detail }) => ({ code, ok, detail })), verdict: r.verdict, reasons: r.reasons })];
     });
   }
@@ -88,12 +88,13 @@ export class SimDock {
     const clock = { synced: true, now: this.now(), bootEpoch: this.bootEpoch };
     const v = await verifyApproval(msg, sig, this.key, { module: m.id, drone: this.drone.id, incident: a.incident }, clock, this.used);
     if (v.code) return refuse('token', v.code);
-    if (f.cartridgeSilent) return refuse('token', 'link_lost');
-    const cart = this.cartridges.get(m.id), armed = await cart.arm(msg, sig, t, f.cartBattMv);
+    const cart = m.lite ? null : this.cartridges.get(m.id); // a Lite module has nothing to arm. The dock knows that from its own list, never from a message
+    if (cart && f.cartridgeSilent) return refuse('token', 'link_lost');
+    const armed = cart && await cart.arm(msg, sig, t, f.cartBattMv);
     if (armed) return refuse('token', armed);
-    bad = run('token', SECS.token, 'dock and cartridge both checked the signature, module, drone, time and one-time number'); if (bad) return refuse('token', bad);
+    bad = run('token', SECS.token, `${cart ? 'dock and cartridge both' : 'dock'} checked the signature, module, drone, time and one-time number${cart ? '' : '. A Lite module has nothing to arm'}`); if (bad) return refuse('token', bad);
     for (const [name, detail] of [['endstop', 'slide held open, lift up to the top stop'], ['release', 'slide let go, lift down, scale reads empty: the latch holds']]) {
-      bad = run(name, SECS[name], detail); if (bad) { cart.released(); return refuse(name, bad); }
+      bad = run(name, SECS[name], detail); if (bad) { cart?.released(); return refuse(name, bad); }
     }
     this.latchOpens++;
     return this.msg('release_result', { ...base, ok: true, blockedAt: null, reasons: [], warns: gate.reasons, steps, rail });

@@ -172,7 +172,7 @@ test('stock: ids are unique, five to a dock, and each has a lot and an agency', 
   const s = stock();
   assert.equal(new Set(s.map((m) => m.id)).size, s.length);
   for (const d of DRONES) assert.equal(s.filter((m) => m.dock === d.dock).length, 5);
-  assert.ok(s.every((m) => m.lot && m.agency && m.grams > 100));
+  assert.ok(s.every((m) => m.lot && m.agency && m.grams > 50));
 });
 
 test('recommender: priorities add up to 1, scores stay in 0 to 1, and a module never leaves its dock', () => {
@@ -208,4 +208,15 @@ test('endurance: more load means less time, and no drone beats its maker\'s figu
 test('tags: every cartridge in every dock can be scanned and matched, and an unknown one cannot', () => {
   for (const m of stock()) assert.equal(checkTag(tagText(m.id), m.id).ok, true, m.id);
   assert.match(checkTag('aegis:BLD-99', 'BLD-01').reason, /not a known module/);
+});
+
+test('Lite module: fits the 4TD, has nothing to charge or seat, and the app says a person opens it', () => {
+  const lite = stock().filter((m) => m.lite), room = drone('M4TD-1');
+  assert.ok(lite.length >= 2 && lite.every((m) => m.grams < room.limitG && m.charge === null));
+  const r = matchFleet({ type: 'NAL', at: room.at }, stock(), [room], DEFAULT_POLICY, TODAY);
+  assert.equal(r.best.lite, true); assert.match(r.why, /must land.*opens the strap by hand/);
+  assert.equal(checkPair({ ...lite[0], expires: '2020-01' }, room, DEFAULT_POLICY, TODAY).verdict, 'blocked'); // the date still counts
+  assert.equal(alerts(lite, DEFAULT_POLICY, TODAY).length, 0);
+  const full = { ...stock().find((m) => m.id === 'NAL-02') }, same = matchFleet({ type: 'NAL' }, [{ ...full, id: 'L', lite: true }, full], [drone('X10-1')], DEFAULT_POLICY, TODAY);
+  assert.equal(same.best.module, 'NAL-02'); // all else equal, the module that can open itself goes first
 });

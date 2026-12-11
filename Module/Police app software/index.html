@@ -35,6 +35,7 @@
           <button type="button" class="primary wide" id="analyse">Get suggestion</button>
         </div>
       </div>
+      <div id="phone"><div class="row"><button type="button" id="ring">Play a practice phone call</button><span class="muted small">A made-up caller. The AI writes the summary inside this page.</span></div><div class="two" id="phone-out" hidden><ol class="said" id="said" aria-live="polite" aria-label="What the caller says"></ol><div id="summary" aria-live="polite"></div></div></div>
       <details><summary>What live data shares</summary><p class="muted small">It sends this location, rounded to about 110 m, to Open-Meteo (weather) and OpenStreetMap (map), and asks Wikipedia for reference text. The call AI runs on this device, so the call text stays here unless you press Ask for an AI second opinion. Turn live data off to stay offline.</p></details>
     </section>
 
@@ -47,7 +48,7 @@
           <div id="ai" aria-live="polite"><p class="muted">Pick a call, then press Get suggestion.</p></div>
           <div id="second-out" aria-live="polite"></div>
           <div id="reference"></div>
-          <p class="muted small">Keyword rules read the call first, then an AI we trained gives a second reading. On 100 made-up calls that were not used to train either one, the two together were right on 48 of the 80 that needed a module, left 32 to the officer and were never wrong. Claude wrote those calls, and real ones are messier.</p>
+          <p class="muted small">Keyword rules read the call first, then an AI we trained gives a second reading. On 100 made-up calls that were not used to train either one, the two together were right on 53 of the 80 that needed a module, left 27 to the officer and were never wrong. Claude wrote those calls, and real ones are messier.</p>
         </section>
       </div>
       <div class="col">
@@ -78,10 +79,16 @@
       </section>
     </div>
 
+    <section class="card" id="fly" aria-labelledby="h-fly" hidden>
+      <h2 id="h-fly">7. Fly and release <small>simulated, nothing is sent</small></h2>
+      <div id="fly-out"></div>
+    </section>
+
     <div class="two wide-left">
       <section class="card" aria-labelledby="h-dock">
-        <h2 id="h-dock">6. Dock sequence <small>simulated</small></h2>
-        <div id="dock" aria-live="polite"><p class="muted">Runs after approval: carousel, lift, tag, scale, token, release.</p></div>
+        <h2 id="h-dock">6. Dock <small id="dock-kind">simulated</small></h2>
+        <div id="turn" class="turn" hidden><div id="turn-pic"></div><p id="turn-say" aria-live="polite"></p></div>
+        <div id="dock" aria-live="polite"><p class="muted">Runs after approval: carousel, lift, tag, scale, signature, then up to the drone.</p></div>
       </section>
       <section class="card" aria-labelledby="h-log">
         <h2 id="h-log">Event log</h2>
