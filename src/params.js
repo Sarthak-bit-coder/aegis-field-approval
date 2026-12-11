@@ -24,7 +24,7 @@ export const P = {
   mount: { height: 134.5, drop: 61.5, foot: 222, strapW: 25, slide: 5, legsG: 14, strapsG: 14, padsG: 8, drones: { x10: { saddle: 'p-saddle-x10', strapZ: 45 }, m4td: { saddle: 'p-saddle-m4td', strapZ: 40 } } },
   cartridge: {
     l: 130, w: 70, h: 60, fillet: 6, targetMassG: 250,
-    cradle: [110, 70, 40],   // pouch frame: length, width, depth. The same for light and standard modules
+    cradle: [110, 70, 40],   // pouch frame: length, width, depth. One design for every kit
   },
   layout: { liftTowerX: 110 },
   bed: { name: 'Anycubic Kobra 3 Max', x: 420, y: 420, z: 500, warnOver: 400 },

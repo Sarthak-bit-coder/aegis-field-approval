@@ -29,8 +29,8 @@ export function checkPair(m, drone, policy = DEFAULT_POLICY, today) {
   const days = daysToExpiry(m.expires, today);
   const mass = { code: 'mass', ok: m.grams < drone.limitG, detail: `${m.grams} g ${m.grams < drone.limitG ? 'under' : 'over'} ${drone.limitG} g (${drone.name}, ${drone.src})` };
   const expiry = { code: 'expiry', ok: days >= 0, detail: days >= 0 ? `expires ${m.expires}, ${days} days left` : `expired ${m.expires}, ${-days} days ago` };
-  const charge = m.lite ? { code: 'charge', ok: true, detail: 'no battery to charge' } : { code: 'charge', ok: m.charge >= policy.minCharge, detail: `${m.charge} %, minimum ${policy.minCharge} %` };
-  const seat = m.lite ? { code: 'seat', ok: true, detail: 'no seat switch, so the tag reader and the scale check it' } : { code: 'seat', ok: !!m.seated, detail: m.seated ? 'seat switch closed' : 'not seated' };
+  const charge = { code: 'charge', ok: m.charge >= policy.minCharge, detail: `${m.charge} %, minimum ${policy.minCharge} %` };
+  const seat = { code: 'seat', ok: !!m.seated, detail: m.seated ? 'seat switch closed' : 'not seated' };
   mass.severity = mass.ok ? 'ok' : 'block';
   expiry.severity = expiry.ok ? 'ok' : policy.expiry;
   charge.severity = charge.ok ? 'ok' : policy.charge === 'warn' && m.charge >= policy.warnCharge ? 'warn' : 'block';
@@ -86,7 +86,7 @@ export function matchFleet({ type, at = null }, modules = stock(), drones = DRON
   for (const m of modules.filter((x) => x.type === type)) {
     for (const d of usable(drones)) {
       if (m.dock && d.dock && m.dock !== d.dock) continue;
-      const r = { ...checkPair(m, d, policy, today), kit: m.kit ?? 'standard', lite: !!m.lite, grams: m.grams };
+      const r = { ...checkPair(m, d, policy, today), kit: m.kit ?? 'standard', grams: m.grams };
       if (r.verdict === 'blocked') { refused.push(r); continue; }
       const f = flight(m, d, at);
       if (f.stayMin < PLAN.sceneMin) { refused.push({ ...r, verdict: 'blocked', reasons: ['range'] }); continue; }
@@ -95,7 +95,7 @@ export function matchFleet({ type, at = null }, modules = stock(), drones = DRON
   }
   const fastest = Math.min(...pairs.map((p) => p.toSceneS)), longest = Math.max(...pairs.map((p) => p.stayMin)), most = Math.max(...pairs.map((p) => p.spareG));
   for (const p of pairs) {
-    p.parts = { time: (fastest + 30) / (p.toSceneS + 30), kit: p.lite ? 0.25 : p.kit === 'light' ? 0.5 : 1, // Lite: someone must be there, and able, to open it
+    p.parts = { time: (fastest + 30) / (p.toSceneS + 30), kit: p.kit === 'light' ? 0.5 : 1,
       margin: p.spareG / most, stay: p.stayMin / longest }; // 30 s: launch and settle, so a few metres do not decide it
     p.score = ['time', 'kit', 'margin', 'stay'].reduce((s, k) => s + w[k] * p.parts[k], 0);
   }
@@ -112,7 +112,6 @@ const contents = (type, kit) => KITS[type]?.[kit];
 export function explain(type, best, other, w, drones = DRONES) {
   const name = (id) => drones.find((d) => d.id === id)?.name ?? id, out = [`What matters here: ${w.why}.`], k = contents(type, best.kit);
   if (k) out.push(`The ${best.kit} ${(TYPES[type] ?? type).toLowerCase()} kit carries ${k.has}${k.lacks ? ` (${k.lacks})` : ''}.`);
-  if (best.lite) out.push('It is a Lite module: the drone must land, and someone there opens the strap by hand.');
   if (!other) return [...out, `No other drone can take this call right now.`].join(' ');
   const gain = [], cost = [], dt = other.toSceneS - best.toSceneS, ds = best.stayMin - other.stayMin, o = contents(type, other.kit);
   if (Math.abs(dt) >= 1) (dt > 0 ? gain : cost).push(`arrives ${mins(Math.abs(dt))} ${dt > 0 ? 'sooner' : 'later'}`);
@@ -129,9 +128,9 @@ export function alerts(modules = stock(), policy = DEFAULT_POLICY, today) {
     const days = daysToExpiry(m.expires, today);
     if (days < 0) out.push({ level: 'bad', module: m.id, text: `${m.id} expired ${-days} days ago (${m.expires})` });
     else if (days <= 30) out.push({ level: 'warn', module: m.id, text: `${m.id} expires in ${days} days (${m.expires})` });
-    if (!m.lite && m.charge < policy.minCharge) out.push({ level: m.charge >= policy.warnCharge && policy.charge === 'warn' ? 'warn' : 'bad', module: m.id, text: `${m.id} is at ${m.charge} % charge, minimum ${policy.minCharge} %; full in about ${rechargeMin(m.charge)} min` });
+    if (m.charge < policy.minCharge) out.push({ level: m.charge >= policy.warnCharge && policy.charge === 'warn' ? 'warn' : 'bad', module: m.id, text: `${m.id} is at ${m.charge} % charge, minimum ${policy.minCharge} %; full in about ${rechargeMin(m.charge)} min` });
     if (!m.lot || !m.agency) out.push({ level: 'warn', module: m.id, text: `${m.id} has no ${!m.lot ? 'lot number' : 'dispensing agency'}, so a recall or a medical review cannot trace it` });
-    if (!m.lite && !m.seated) out.push({ level: 'bad', module: m.id, text: `${m.id} is not seated` });
+    if (!m.seated) out.push({ level: 'bad', module: m.id, text: `${m.id} is not seated` });
   }
   return out.sort((a, b) => (a.level === b.level ? 0 : a.level === 'bad' ? -1 : 1));
 }

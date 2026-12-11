@@ -4,9 +4,9 @@
     "name": "Corner bracket",
     "goesIn": "Dock",
     "qty": 8,
-    "material": "PLA",
-    "grams": 11.58,
-    "time": "40m 29s",
+    "material": "PETG",
+    "grams": 11.89,
+    "time": "37m 44s",
     "size": [
       52,
       52,
@@ -257,9 +257,9 @@
     "name": "Carousel index post",
     "goesIn": "Dock",
     "qty": 1,
-    "material": "PLA",
-    "grams": 41.68,
-    "time": "2h 59m 20s",
+    "material": "PETG",
+    "grams": 42.8,
+    "time": "2h 46m 31s",
     "size": [
       50.9,
       55.3,
@@ -362,9 +362,9 @@
     "name": "Charge post",
     "goesIn": "Dock",
     "qty": 5,
-    "material": "PLA",
-    "grams": 5.98,
-    "time": "39m 32s",
+    "material": "PETG",
+    "grams": 6.14,
+    "time": "36m 25s",
     "size": [
       34,
       8.2,
@@ -467,9 +467,9 @@
     "name": "Landing corner guide",
     "goesIn": "Dock",
     "qty": 4,
-    "material": "PLA",
-    "grams": 32.21,
-    "time": "1h 19m 46s",
+    "material": "PETG",
+    "grams": 33.08,
+    "time": "1h 19m 27s",
     "size": [
       74,
       74,
@@ -571,10 +571,10 @@
     "id": "p-tub",
     "name": "Module tub",
     "goesIn": "Cartridge",
-    "qty": 1,
+    "qty": 2,
     "material": "PETG",
-    "grams": 42.84,
-    "time": "1h 51m 17s",
+    "grams": 24.51,
+    "time": "1h 32m 45s",
     "size": [
       130,
       70,
@@ -594,8 +594,8 @@
     "goesIn": "Cartridge",
     "qty": 2,
     "material": "PETG",
-    "grams": 20.94,
-    "time": "47m 39s",
+    "grams": 14.86,
+    "time": "37m 40s",
     "size": [
       130,
       70,
@@ -614,10 +614,10 @@
     "id": "p-cradle",
     "name": "Pouch frame",
     "goesIn": "Cartridge",
-    "qty": 1,
+    "qty": 2,
     "material": "PETG",
-    "grams": 24.56,
-    "time": "1h 9m 11s",
+    "grams": 16.65,
+    "time": "58m 17s",
     "size": [
       126,
       70,
@@ -653,25 +653,6 @@
     ]
   },
   {
-    "id": "p-lite-basket",
-    "name": "Lite module basket",
-    "goesIn": "Cartridge",
-    "qty": 1,
-    "material": "PETG",
-    "grams": 24.87,
-    "time": "1h 44m 51s",
-    "size": [
-      130,
-      70,
-      97.5
-    ],
-    "longest": 130,
-    "wave": 11,
-    "support": false,
-    "file": "lite-module-basket",
-    "meshIds": []
-  },
-  {
     "id": "p-mount-foot",
     "name": "Mount foot",
     "goesIn": "Drone",
@@ -699,8 +680,8 @@
     "goesIn": "Drone",
     "qty": 1,
     "material": "PETG",
-    "grams": 39.9,
-    "time": "1h 48m 5s",
+    "grams": 35.79,
+    "time": "1h 42m 28s",
     "size": [
       129,
       121.9,
@@ -745,8 +726,8 @@
     "goesIn": "Drone",
     "qty": 1,
     "material": "PETG",
-    "grams": 22.93,
-    "time": "1h 0m 2s",
+    "grams": 21.47,
+    "time": "57m 36s",
     "size": [
       124,
       100,
@@ -767,8 +748,8 @@
     "goesIn": "Drone",
     "qty": 1,
     "material": "PETG",
-    "grams": 26.27,
-    "time": "1h 8m 1s",
+    "grams": 24.81,
+    "time": "1h 5m 24s",
     "size": [
       124,
       112,
@@ -789,8 +770,8 @@
     "goesIn": "Drone",
     "qty": 1,
     "material": "PETG",
-    "grams": 34.3,
-    "time": "1h 30m 4s",
+    "grams": 33.76,
+    "time": "1h 29m 44s",
     "size": [
       150,
       120,
@@ -801,6 +782,8 @@
     "support": false,
     "optional": true,
     "file": "saddle-universal",
-    "meshIds": []
+    "meshIds": [
+      "any-saddle"
+    ]
   }
 ]

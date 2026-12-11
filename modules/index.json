@@ -7,10 +7,11 @@
       "name": "Cold exposure blanket",
       "author": "Sarthak-bit-coder",
       "spec": 1,
-      "grams": 227,
-      "weightClass": "standard",
+      "grams": 188,
+      "weightClass": "light",
       "drones": [
-        "X10-1"
+        "X10-1",
+        "M350-1"
       ]
     }
   ]

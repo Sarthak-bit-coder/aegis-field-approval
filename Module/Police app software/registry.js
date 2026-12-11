@@ -3,7 +3,6 @@
 // a free carousel slot, the drone's mass limit, and no keyword already owned by another module.
 // shortcut: it adds to the shared in-page lists, so a registration lasts until the page reloads; persist definitions if they must survive.
 import { MODULES, TYPES } from '../../src/practice/logic.js';
-import { maxLimitG } from './catalog.js';
 import { LEXICON, RESEARCH } from '../../src/practice/layer.js';
 import { SPECS as S } from '../../src/data/specs.js';
 import { P } from '../../src/params.js';
@@ -28,7 +27,6 @@ export function checkModuleDef(def) {
   }
   if (typeof d.research !== 'string' || d.research.trim().length < 10) e.push('research note is required');
   if (!(Number.isFinite(d.payloadG) && d.payloadG > 0 && d.payloadG <= 300)) e.push('payloadG must be a number from 1 to 300');
-  else if (Math.round(shellG + elecG + d.payloadG) >= maxLimitG) e.push(`loaded module would reach ${Math.round(shellG + elecG + d.payloadG)} g, over the ${maxLimitG} g the strongest drone can carry`);
   const mods = Array.isArray(d.modules) ? d.modules : [];
   if (!mods.length) e.push('give at least one module passport');
   if (d.replaces && !MODULES.some((m) => m.id === d.replaces)) e.push(`replaces: no passport ${d.replaces} on the carousel`);

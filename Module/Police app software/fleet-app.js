@@ -2,9 +2,9 @@
 // All decisions come from fleet.js and audit.js; this file only draws and wires.
 import { TYPES } from '../../src/practice/logic.js';
 import { stock, checkPolicy, scorecard, matchFleet, alerts, enduranceMin } from './fleet.js';
-import { KITS, kitMassG } from './catalog.js';
+import { CATALOG, KITS, kitMassG } from './catalog.js';
 import { today, loadPolicy } from './settings.js';
-import { FIELDS, KNOWN, MOUNT_G, addDrone, allDrones, lookUp, removeDrone, confirmDrone } from './my-drones.js';
+import { FIELDS, MOUNT_G, addDrone, allDrones, lookUp, removeDrone, confirmDrone } from './my-drones.js';
 import { fileText, randomSheet, readSpec } from './spec-reader.js';
 import { drawLink, watchBot } from './bot-app.js';
 import { LINKS, linkFor } from './drone-link.js';
@@ -25,9 +25,9 @@ function drawGrid() {
   $('sum').innerHTML = drones.map((d, i) => { const own = rows.filter((r) => home(r, d)); return `<p><b>${own.filter((r) => r.cells[i].verdict !== 'blocked').length} of ${own.length}</b>modules ready for the ${esc(d.name)}</p>`; }).join('');
   $('grid').innerHTML = `<caption class="muted small">Module passports against each drone's cartridge limit</caption>
     <thead><tr><th scope="col">Module</th><th scope="col">Expiry</th><th scope="col">Charge</th>${drones.map((d) => `<th scope="col">${esc(d.name)}<br><span class="muted small">room for ${Math.max(0, d.limitG)} g after a ${d.bracketG} g mount; ${esc(d.src)}</span></th>`).join('')}</tr></thead>
-    <tbody>${rows.map((r) => `<tr><th scope="row">${esc(r.module.id)}<br><span class="muted small">${esc(TYPES[r.module.type] ?? r.module.type)}, ${esc(r.module.kit)} kit${r.module.lite ? ', Lite' : ''}, ${r.module.grams} g<br>in ${esc(r.module.dock)}, lot ${esc(r.module.lot)}</span></th>
+    <tbody>${rows.map((r) => `<tr><th scope="row">${esc(r.module.id)}<br><span class="muted small">${esc(TYPES[r.module.type] ?? r.module.type)}, ${esc(r.module.kit)} kit, ${r.module.grams} g<br>in ${esc(r.module.dock)}, lot ${esc(r.module.lot)}</span></th>
       <td>${esc(r.module.expires)}<br><span class="muted small">${r.days >= 0 ? `${r.days} days left` : `expired ${-r.days} days ago`}</span></td>
-      <td>${r.module.lite ? 'No battery' : `${r.module.charge} %`}<br><span class="muted small">${r.module.lite ? 'opened by hand' : r.rechargeMin ? `full in ${r.rechargeMin} min` : 'full'}</span></td>
+      <td>${r.module.charge} %<br><span class="muted small">${r.rechargeMin ? `full in ${r.rechargeMin} min` : 'full'}</span></td>
       ${r.cells.map((c, i) => `<td>${pill(c.verdict)}${home(r, drones[i]) ? '' : '<span class="muted small">if moved</span>'}${c.checks.filter((k) => !k.ok).map((k) => `<br><span class="small">${esc(k.code)}: ${esc(k.detail)}</span>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody>`;
 }
 
@@ -45,7 +45,7 @@ function recommend() {
   const name = (id) => DRONES.find((d) => d.id === id)?.name ?? id;
   const bar = (label, v) => `<li><span>${label}</span><meter min="0" max="1" value="${v.toFixed(3)}" aria-label="${label}"></meter><span class="muted small">${Math.round(v * 100)}</span></li>`;
   const facts = (p) => `${place ? `${p.km.toFixed(1)} km, about ${p.toSceneS < 90 ? `${Math.round(p.toSceneS)} s` : `${(p.toSceneS / 60).toFixed(1)} min`} of flight. ` : ''}Can stay about ${p.stayMin.toFixed(0)} min. ${p.spareG} g to spare.`;
-  const line = (p) => `${pill(p.verdict)}<b>${esc(name(p.drone))}</b> with <b>${esc(p.module)}</b> (${esc(p.kit)} kit${p.lite ? ', Lite' : ''}, ${p.grams} g)${p.reasons.length ? `. Warning: ${esc(p.reasons.join(', '))}` : ''}`;
+  const line = (p) => `${pill(p.verdict)}<b>${esc(name(p.drone))}</b> with <b>${esc(p.module)}</b> (${esc(p.kit)} kit, ${p.grams} g)${p.reasons.length ? `. Warning: ${esc(p.reasons.join(', '))}` : ''}`;
   $('pair-out').innerHTML = (m.best ? `<p class="lead">${line(m.best)}</p><p>${esc(m.why)}</p><p class="muted small">${facts(m.best)}</p>
       <ul class="meters">${bar('Time to scene', m.best.parts.time)}${bar('Kit contents', m.best.parts.kit)}${bar('Weight margin', m.best.parts.margin)}${bar('Time on scene', m.best.parts.stay)}</ul>
       <p class="muted small">100 is the best option available for that measure. Times ignore wind and launch, and use the makers' lab figures.</p>` : '<p><span class="pill bad">NONE</span>No drone and module of this type can launch right now.</p>')
@@ -56,8 +56,8 @@ function recommend() {
 function drawDrones() {
   const row = (label, f) => `<tr><th scope="row">${label}</th>${DRONES.map((d) => `<td>${f(d)}</td>`).join('')}</tr>`;
   $('drones').innerHTML = `<thead><tr><th scope="col">Compared</th>${DRONES.map((d) => `<th scope="col">${esc(d.name)}</th>`).join('')}</tr></thead><tbody>
-    ${row('Speed, obstacle sensing on', (d) => `${d.speedMs} m/s`)}${row('Hover time, nothing attached', (d) => `${d.hoverMin} min (lab)`)}
-    ${row('Hover time with the heaviest kit it can lift', (d) => { const g = Math.max(0, ...Object.keys(KITS).flatMap((t) => ['light', 'standard'].map((k) => kitMassG(t, k))).filter((x) => x < d.limitG)); return g ? `about ${enduranceMin(d, g).toFixed(0)} min with ${g} g (estimate)` : 'cannot lift any kit yet'; })}${row('Room for a cartridge', (d) => (d.limitG > 0 ? `${d.limitG} g` : `none, ${-d.limitG} g short`))}${row('Flown with', (d) => esc(LINKS[linkFor(d)].name))}
+    ${row('Speed we plan with', (d) => `${d.speedMs} m/s`)}${row('Time in the air, nothing attached', (d) => `${d.hoverMin} min (lab)`)}
+    ${row('Time in the air with the heaviest kit it can lift', (d) => { const g = Math.max(0, ...Object.keys(KITS).flatMap((t) => ['light', 'standard'].map((k) => kitMassG(t, k))).filter((x) => x < d.limitG)); return g ? `about ${enduranceMin(d, g).toFixed(0)} min with ${g} g (estimate)` : 'cannot lift any kit yet'; })}${row('Room for a cartridge', (d) => (d.limitG > 0 ? `${d.limitG} g` : `none, ${-d.limitG} g short`))}${row('Flown with', (d) => esc(LINKS[linkFor(d)].name))}
     ${row('Wind limit', (d) => `${d.maxWindMs} m/s`)}${row('Kits it can carry', (d) => Object.keys(KITS).flatMap((t) => ['light', 'standard'].filter((k) => kitMassG(t, k) < d.limitG).map((k) => `${esc(TYPES[t])}, ${k}`)).join('<br>') || 'none')}
     ${row('Source', (d) => (d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">maker's specifications</a>` : 'no link given') + (d.own ? `<br><span class="muted small">${esc(d.src)}</span>` : ''))}</tbody>`;
 }
@@ -65,6 +65,14 @@ function drawDrones() {
 function drawKits() {
   $('kits').innerHTML = `<thead><tr><th scope="col">Purpose</th><th scope="col">Kit</th><th scope="col">Carries</th><th scope="col">Loaded mass</th><th scope="col">Fits</th></tr></thead><tbody>${Object.entries(KITS).flatMap(([t, ks]) => Object.entries(ks).map(([k, v]) => {
     const g = kitMassG(t, k); return `<tr><th scope="row">${esc(TYPES[t])}</th><td>${k}</td><td>${esc(v.has)}${v.lacks ? `<br><span class="muted small">${esc(v.lacks)}</span>` : ''}</td><td>${g} g<br><span class="muted small">payload ${v.payloadG} g, ${esc(v.src)}</span></td><td>${DRONES.every((d) => g < d.limitG) ? 'every drone' : esc(DRONES.filter((d) => g < d.limitG).map((d) => d.name).join(', ') || 'none')}</td></tr>`; })).join('')}</tbody>`;
+}
+
+/** The drones worth asking for, with how sure we are of each limit. The weights come from the CAD's list. */
+function drawCatalog() {
+  const kits = Object.keys(KITS).flatMap((t) => ['light', 'standard'].map((k) => [`${TYPES[t]}, ${k}`, KITS[t][k].payloadG])), link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`;
+  $('catalog').innerHTML = `<thead><tr><th scope="col">Drone</th><th scope="col">Most it may carry</th><th scope="col">Left for contents</th><th scope="col">Kits it can carry</th><th scope="col">Police use on record</th><th scope="col">Add</th></tr></thead><tbody>${CATALOG.map((d) => {
+    const can = kits.filter(([, g]) => g < d.contentsG).map(([n]) => n);
+    return `<tr><th scope="row">${esc(d.name)}</th><td>${d.limitG} g ${d.sure ? '' : '<span class="pill warn">Verify</span>'}<br><span class="muted small">${link(d.src, d.how)}</span></td><td>${d.contentsG} g</td><td>${can.length === kits.length ? 'every kit' : esc(can.join('; ')) || 'none'}</td><td>${d.police ? link(d.police[1], d.police[0]) : 'none found'}</td><td>${DRONES.some((x) => x.name === d.name) ? 'in the fleet' : `<button type="button" data-use="${esc(d.name)}" aria-label="Use the ${esc(d.name)}">Use</button>`}</td></tr>`; }).join('')}</tbody>`;
 }
 
 function drawPolicy() {
@@ -115,7 +123,7 @@ function drawOwn() {
   const mine = DRONES.filter((d) => d.own);
   $('own-list').innerHTML = mine.length ? `<ul class="checks">${mine.map((d) => `<li><b>${esc(d.name)}</b> ${d.limitG > 0 ? `has ${d.limitG} g of room for a module` : `cannot carry a module: our ${d.bracketG} g mount alone is too much`}. ${d.unchecked ? `<span class="pill warn">Not checked</span> <button type="button" data-check="${d.id}">I checked its figures</button> ` : ''}<button type="button" data-drop="${d.id}" aria-label="Remove ${esc(d.name)}">Remove</button></li>`).join('')}</ul>` : '';
 }
-function redraw() { DRONES = allDrones(); drawOwn(); drawDrones(); drawKits(); drawGrid(); recommend(); }
+function redraw() { DRONES = allDrones(); drawOwn(); drawCatalog(); drawDrones(); drawKits(); drawGrid(); recommend(); }
 /** Fills the form from a lookup and clears the tick, so a person looks again. */
 async function find() {
   const name = own('name').value.trim(); own('out').innerHTML = '';
@@ -165,7 +173,7 @@ if (!globalThis.crypto?.subtle) {
   $('pol-save').addEventListener('click', savePolicy);
   $('audit-verify').addEventListener('click', verify);
   $('audit-csv').addEventListener('click', download);
-  own('known').innerHTML = KNOWN.map((k) => `<option value="${esc(k.name)}">`).join('');
+  own('known').innerHTML = CATALOG.map((k) => `<option value="${esc(k.name)}">`).join('');
   own('fields').innerHTML = Object.entries(FIELDS).map(([k, [l, u]]) => `<label class="field" for="own-${k}">${esc(l)}, ${u}<input id="own-${k}" inputmode="decimal" autocomplete="off"></label>`).join('');
   own('dock').innerHTML = DRONES.filter((d) => !d.own).map((d) => `<option value="${d.dock}">${d.dock}, with the ${esc(d.name)}'s modules</option>`).join('');
   own('link').innerHTML = Object.entries(LINKS).map(([k, l]) => `<option value="${k}">${esc(l.name)}</option>`).join(''); own('link').value = 'hand';
@@ -174,5 +182,6 @@ if (!globalThis.crypto?.subtle) {
   $('up-file').addEventListener('change', uploadFile);
   $('up-random').addEventListener('click', () => { const s = randomSheet(); upload(s.text, 'a random made-up sheet'); $('up-out').insertAdjacentHTML('beforeend', `<details><summary>The sheet it read</summary><pre class="mono">${esc(s.text)}</pre></details>`); });
   own('list').addEventListener('click', (e) => { if (e.target.dataset.check) { confirmDrone(e.target.dataset.check, user()?.id); redraw(); } if (e.target.dataset.drop) { removeDrone(e.target.dataset.drop); redraw(); } });
-  drawOwn(); drawPolicy(); drawDrones(); drawKits(); drawGrid(); drawAlerts(); recommend(); drawAudit();
+  $('catalog').addEventListener('click', (e) => { const n = e.target.dataset.use; if (n) { own('name').value = n; own('name').scrollIntoView({ block: 'center' }); own('name').focus({ preventScroll: true }); find(); } });
+  drawOwn(); drawCatalog(); drawPolicy(); drawDrones(); drawKits(); drawGrid(); drawAlerts(); recommend(); drawAudit();
 }

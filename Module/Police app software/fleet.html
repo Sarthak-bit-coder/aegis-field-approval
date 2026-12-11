@@ -50,6 +50,12 @@
       <div class="scroll" tabindex="0" role="region" aria-labelledby="h-drones"><table id="drones"></table></div>
     </section>
 
+    <section class="card" aria-labelledby="h-catalog">
+      <h2 id="h-catalog">Drones that can carry the module</h2>
+      <p class="muted small">There is one module, about 128 g empty. "Left for contents" is what remains after that, our mount and 20 % of the limit kept back. Weights are estimates until a scale confirms them. "Verify" means the limit did not come from the maker, so check it first. A police record shows a department has or had the drone, not that it would lend it.</p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="h-catalog"><table id="catalog"></table></div>
+    </section>
+
     <section class="card" aria-labelledby="h-own">
       <h2 id="h-own">Add your own drone</h2>
       <p class="muted small">Upload its spec sheet and it joins the fleet by itself. The reader runs on this device, so the file is not sent anywhere. Until you check the figures, every suggestion with that drone carries a warning.</p>
@@ -62,7 +68,7 @@
       <section id="bot-link" hidden><h3>Add one from Telegram</h3><p class="muted small">The bot only makes made-up drones. Telegram can read bot chats, so never send it anything real.</p><div></div></section>
       <h3>Or type its name</h3>
       <form id="own" novalidate>
-        <div class="row end"><label class="field" for="own-name">Drone name<input id="own-name" autocomplete="off" maxlength="40" list="own-known" placeholder="DJI Matrice 30T"></label><datalist id="own-known"></datalist><button type="button" class="primary" id="own-find">Look it up</button></div>
+        <div class="row end"><label class="field" for="own-name">Drone name<input id="own-name" autocomplete="off" maxlength="40" list="own-known" placeholder="Autel EVO Max 4T"></label><datalist id="own-known"></datalist><button type="button" class="primary" id="own-find">Look it up</button></div>
         <div id="own-found" aria-live="polite"></div>
         <div class="form3" id="own-fields"></div>
         <div class="form3">
@@ -80,7 +86,7 @@
 
     <section class="card" aria-labelledby="h-kits">
       <h2 id="h-kits">Light and standard kits</h2>
-      <p class="muted small">Each purpose comes in two weights, so a drone with little room still has something useful to carry. <a href="./build.html">Open the designs</a></p>
+      <p class="muted small">Every kit goes in the same module. Only the contents change, so a drone with little room still has something useful to carry. <a href="./build.html">Open the designs</a></p>
       <div class="scroll" tabindex="0" role="region" aria-labelledby="h-kits"><table id="kits"></table></div>
     </section>
 

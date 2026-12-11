@@ -20,7 +20,7 @@ export const GROUPS = [
   ]],
   ['Drones', [
     ['https://www.skydio.com/x10/technical-specs', 'Skydio X10', "Maker's specifications"],
-    ['https://enterprise.dji.com/dock-3/specs', 'DJI Dock 3 and Matrice 4TD', "Maker's specifications"],
+    ['https://enterprise.dji.com/matrice-350-rtk/specs', 'DJI Matrice 350 RTK', "Maker's specifications"],
     ['https://www.faa.gov/uas/public_safety_gov', 'FAA public safety drones', 'Rules for US agencies'],
   ]],
   ['First aid and data', [

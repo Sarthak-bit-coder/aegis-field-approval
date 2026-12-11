@@ -125,23 +125,23 @@ test('phone: each practice call ends in a summary that matches what the caller s
   assert.match(off['Keyword rules'], /person chooses/); assert.equal(off.People, 'Nothing heard yet');
 });
 
-const mine = { name: 'DJI Matrice 350 RTK', massG: '6470', mtowG: '9200', payloadG: '960', speedMs: '23', hoverMin: '55', maxWindMs: '12', lat: '37.55', lon: '-121.97', dock: 'dock-01', link: 'dji', url: 'https://enterprise.dji.com/x', confirmed: true, by: 'badge-1' };
+const mine = { name: 'DJI Matrice 350 RTK unit 2', massG: '6470', mtowG: '9200', payloadG: '960', speedMs: '23', hoverMin: '55', maxWindMs: '12', lat: '37.55', lon: '-121.97', dock: 'dock-01', link: 'dji', url: 'https://enterprise.dji.com/x', confirmed: true, by: 'badge-1' };
 test('own drones: nothing joins without a person confirming, and the room for a module is worked out, not typed', () => {
   assert.match(makeDrone({ ...mine, confirmed: false }).errors[0], /tick the box/);
   assert.ok(makeDrone({}).errors.length >= 8);
   assert.match(makeDrone({ ...mine, mtowG: 6000 }).errors[0], /more than the weight/);
   const { drone } = makeDrone(mine);
-  assert.equal(drone.limitG, 960 - MOUNT_G); assert.match(drone.src, /badge-1/);
-  assert.equal(makeDrone({ ...mine, payloadG: '' }).drone.limitG, 9200 - 6470 - MOUNT_G);
+  assert.equal(drone.limitG, 768 - MOUNT_G); assert.match(drone.src, /badge-1/);
+  assert.equal(makeDrone({ ...mine, payloadG: '' }).drone.limitG, 2184 - MOUNT_G);
   assert.equal(makeDrone({ ...mine, url: 'javascript:alert(1)' }).drone.url, '');
 });
 
 test('own drones: saved, recommended on a call, refused when too small, and an edited limit in storage does nothing', () => {
   const l = store(); assert.equal(addDrone(mine, l).drone.id, 'OWN-1'); assert.match(addDrone(mine, l).errors[0], /already/);
   const best = matchFleet({ type: 'FLT', at: { lat: 37.551, lon: -121.97 } }, stock(), allDrones(l), undefined, '2026-12-10').best;
-  assert.equal(best.drone, 'OWN-1'); assert.equal(best.module, 'FLT-01'); // too heavy for both of ours
+  assert.equal(best.drone, 'OWN-1'); assert.equal(best.module, 'FLT-01'); // our X10 cannot lift it, and the 350 is further away
   const raw = JSON.parse(l.getItem('aegis.drones.v1')); raw[0].limitG = 99999; l.setItem('aegis.drones.v1', JSON.stringify([...raw, { id: 'X', name: 'bad' }, null]));
-  assert.equal(myDrones(l).length, 1); assert.equal(myDrones(l)[0].limitG, 960 - MOUNT_G);
+  assert.equal(myDrones(l).length, 1); assert.equal(myDrones(l)[0].limitG, 768 - MOUNT_G);
   addDrone({ ...mine, name: 'Parrot ANAFI USA', massG: 500, mtowG: 644, payloadG: '' }, l);
   const small = matchFleet({ type: 'NAL' }, stock(), allDrones(l).filter((d) => d.id === 'OWN-2'), undefined, '2026-12-10');
   assert.equal(small.best, null); assert.ok(small.refused.every((r) => r.reasons.includes('mass')));
@@ -183,8 +183,3 @@ test('flight buttons: only after an approval, only in order, and release needs a
   assert.equal(linkFor({ id: 'X10-1' }), 'skydio'); assert.equal(linkFor({ id: 'OWN-1', link: 'parrot' }), 'parrot');
 });
 
-test('flying a Lite module: no drop in the air, only a landed hand-over after the tick', () => {
-  const f = new Flight({ link: 'dji', to: { lat: 37.5, lon: -121.9 }, approved: true, lite: true, drop: () => assert.fail('a Lite module has no latch') });
-  f.press('arm'); f.press('send');
-  assert.match(f.press('release').why, /landed/); assert.match(f.press('release', { clear: true }).sent, /^Nothing/); assert.equal(f.next, null);
-});

@@ -45,12 +45,11 @@ Before a number goes live: its greeting must say it is a school demo and that a 
 ## Rules that stay, whatever the link
 - The three buttons appear only after a named person has approved that launch, and they work only in order.
 - Release asks the person to confirm that the drop spot is clear.
-- A Lite module has no latch or battery, so it cannot drop anything. Its last button records that the drone landed, its propellers stopped and a person opened the strap.
 - The module refuses once its time window has passed. It closes by itself even if every link is lost.
 - Every press goes in the approval log with the person's ID.
 - A real link must keep the drone's own safety checks on. We never send a forced arm command.
 
 ## Limits to know
 - The three buttons are in the demo only. With the signing relay connected they do not appear, because the relay does not carry flight commands.
-- An added drone needs its own saddle for our mount. We have designed two: Skydio X10 and DJI Matrice 4TD.
+- An added drone needs its own saddle for our mount. We have drawn three: Skydio X10, Matrice 4 and a universal one for any flat belly.
 - Added drones are kept in one browser.
