@@ -61,11 +61,12 @@ export function createAuth({ store, secret, now = () => Date.now() }) {
     async signin(b) {
       const id = low(b.id), password = typeof b.password === 'string' ? b.password.slice(0, 200) : '', u = ID.test(id) ? await store.get(`users/${id}`) : null;
       const no = () => json(401, { error: `That ID and password do not match, or the account is locked. ${LIMITS.tries} wrong tries lock it for 15 minutes.` });
-      const t = u && (await store.get(`tries/${id}`) ?? { n: 0, at: 0 }), recent = t && sec() - t.at < LIMITS.lockS;
-      const hash = await stretch(password, u?.salt ?? 'nobody'); // the same work for an unknown ID, so the time taken says nothing
-      if (!u || !u.active || (recent && t.n >= LIMITS.tries)) return no();
-      if (!same(hash, u.hash)) { await store.put(`tries/${id}`, { n: (recent ? t.n : 0) + 1, at: sec() }); return no(); }
-      if (t.n) await store.del(`tries/${id}`);
+      const key = u ? `tries/${id}` : 'tries/_nobody'; // an unknown ID does the same reads and writes, so the time taken says nothing
+      const t = await store.get(key) ?? { n: 0, at: 0 }, recent = sec() - t.at < LIMITS.lockS, locked = recent && t.n >= LIMITS.tries, live = !!u && u.active === true && !locked;
+      if (!locked) await store.put(key, { n: (recent ? t.n : 0) + 1, at: sec() }); // the try is counted before the slow check, so a burst of parallel guesses cannot all slip under the limit
+      const hash = await stretch(password, u?.salt ?? 'nobody');
+      if (!live || !same(hash, u.hash)) return no();
+      await store.del(key);
       return json(200, pub(u), { 'set-cookie': cookieFor(u) });
     },
     async peek(b) { const o = await open(b.token); return o ? json(200, { ...pub(o.i), reset: o.i.reset }) : json(404, { error: 'This invitation has run out or was already used. Ask your admin for a new one.' }); },
