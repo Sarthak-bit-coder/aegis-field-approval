@@ -571,10 +571,10 @@
     "id": "p-tub",
     "name": "Module tub",
     "goesIn": "Cartridge",
-    "qty": 2,
+    "qty": 1,
     "material": "PETG",
-    "grams": 53.17,
-    "time": "2h 0m 58s",
+    "grams": 42.84,
+    "time": "1h 51m 17s",
     "size": [
       130,
       70,
@@ -594,8 +594,8 @@
     "goesIn": "Cartridge",
     "qty": 2,
     "material": "PETG",
-    "grams": 26.86,
-    "time": "1h 12m 12s",
+    "grams": 20.94,
+    "time": "47m 39s",
     "size": [
       130,
       70,
@@ -614,7 +614,7 @@
     "id": "p-cradle",
     "name": "Pouch frame",
     "goesIn": "Cartridge",
-    "qty": 2,
+    "qty": 1,
     "material": "PETG",
     "grams": 24.56,
     "time": "1h 9m 11s",
@@ -635,7 +635,7 @@
     "id": "p-hook",
     "name": "Pouch latch arm",
     "goesIn": "Cartridge",
-    "qty": 2,
+    "qty": 1,
     "material": "PETG",
     "grams": 1.07,
     "time": "4m 55s",
@@ -651,6 +651,25 @@
     "meshIds": [
       "cart-hook"
     ]
+  },
+  {
+    "id": "p-lite-basket",
+    "name": "Lite module basket",
+    "goesIn": "Cartridge",
+    "qty": 1,
+    "material": "PETG",
+    "grams": 24.87,
+    "time": "1h 44m 51s",
+    "size": [
+      130,
+      70,
+      97.5
+    ],
+    "longest": 130,
+    "wave": 11,
+    "support": false,
+    "file": "lite-module-basket",
+    "meshIds": []
   },
   {
     "id": "p-mount-foot",
@@ -680,14 +699,14 @@
     "goesIn": "Drone",
     "qty": 1,
     "material": "PETG",
-    "grams": 70.48,
-    "time": "3h 18m 56s",
+    "grams": 39.9,
+    "time": "1h 48m 5s",
     "size": [
-      124,
-      118,
+      129,
+      121.9,
       16
     ],
-    "longest": 124,
+    "longest": 129,
     "wave": 12,
     "support": false,
     "strong": true,
@@ -703,8 +722,8 @@
     "goesIn": "Drone",
     "qty": 1,
     "material": "PETG",
-    "grams": 12.59,
-    "time": "37m 4s",
+    "grams": 10.17,
+    "time": "28m 4s",
     "size": [
       116,
       24,
@@ -726,8 +745,8 @@
     "goesIn": "Drone",
     "qty": 1,
     "material": "PETG",
-    "grams": 27.12,
-    "time": "1h 6m 6s",
+    "grams": 22.93,
+    "time": "1h 0m 2s",
     "size": [
       124,
       100,
@@ -748,8 +767,8 @@
     "goesIn": "Drone",
     "qty": 1,
     "material": "PETG",
-    "grams": 30.46,
-    "time": "1h 13m 53s",
+    "grams": 26.27,
+    "time": "1h 8m 1s",
     "size": [
       124,
       112,
@@ -770,8 +789,8 @@
     "goesIn": "Drone",
     "qty": 1,
     "material": "PETG",
-    "grams": 38.48,
-    "time": "1h 36m 32s",
+    "grams": 34.3,
+    "time": "1h 30m 4s",
     "size": [
       150,
       120,

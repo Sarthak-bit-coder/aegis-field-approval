@@ -11,9 +11,9 @@ import { shellG, elecG } from '../../src/practice/mass.js';
  * speedMs: with obstacle sensing on, because a dock launch flies itself. hoverMin: maker's lab figure with nothing attached.
  */
 export const DRONES = [
-  { id: 'X10-1', name: 'Skydio X10', dock: 'dock-01', marginG: 590, attachG: 385, bracketG: 152, massG: 2160, speedMs: 16, hoverMin: 35, maxWindMs: 12.8,
+  { id: 'X10-1', name: 'Skydio X10', dock: 'dock-01', marginG: 590, attachG: 385, bracketG: 114, massG: 2160, speedMs: 16, hoverMin: 35, maxWindMs: 12.8,
     src: 'published attachment limit, not tested by us', url: 'https://www.skydio.com/x10/technical-specs', at: { lat: 37.5503, lon: -121.9700 } },
-  { id: 'M4TD-1', name: 'DJI Matrice 4TD', dock: 'dock-02', marginG: 240, bracketG: 155, massG: 1850, speedMs: 15, hoverMin: 47, maxWindMs: 12,
+  { id: 'M4TD-1', name: 'DJI Matrice 4TD', dock: 'dock-02', marginG: 240, bracketG: 118, massG: 1850, speedMs: 15, hoverMin: 47, maxWindMs: 12,
     src: 'published takeoff margin, not tested by us', url: 'https://enterprise.dji.com/dock-3/specs', at: { lat: 37.5440, lon: -121.9885 } },
 ].map((d) => ({ ...d, limitG: Math.min(d.marginG, d.attachG ?? Infinity) - d.bracketG }));
 /** The most any drone here can carry. A module heavier than this is for the bench only. */

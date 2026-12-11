@@ -146,11 +146,11 @@ test('audit: lot and agency are part of the chain', async () => {
 });
 
 // ---- drones, kits and the recommender ----
-test('kits: every purpose has a light and a standard kit, and the light one is lighter; only flotation fits no drone', () => {
+test('kits: every purpose has a light and a standard kit, and the light one is lighter, and some drone can carry it', () => {
   assert.deepEqual(Object.keys(KITS).sort(), ['BLD', 'COM', 'FLT', 'NAL']);
   for (const [t, k] of Object.entries(KITS)) {
     assert.ok(kitMassG(t, 'light') < kitMassG(t, 'standard'), t);
-    assert.equal(kitMassG(t, 'light') < maxLimitG, t !== 'FLT', t);
+    assert.ok(kitMassG(t, 'light') < maxLimitG, t);
     assert.ok(k.light.lacks, `${t}: the light kit must say what it leaves out`);
   }
 });
@@ -179,7 +179,7 @@ test('recommender: priorities add up to 1, scores stay in 0 to 1, and a module n
   for (const w of Object.values(PRIORITIES)) assert.ok(Math.abs(w.time + w.kit + w.margin + w.stay - 1) < 1e-9);
   for (const type of Object.keys(PRIORITIES)) for (const d of DRONES) {
     const r = matchFleet({ type, at: d.at }, undefined, undefined, warn, TODAY);
-    for (const p of [r.best, ...r.alternatives].filter(Boolean)) { // flotation has no match: it is too heavy for both
+    for (const p of [r.best, ...r.alternatives].filter(Boolean)) {
       assert.ok(p.score > 0 && p.score <= 1.0000001, `${p.module} ${p.score}`);
       assert.equal(stock().find((m) => m.id === p.module).dock, DRONES.find((x) => x.id === p.drone).dock);
     }
@@ -219,4 +219,9 @@ test('Lite module: fits the 4TD, has nothing to charge or seat, and the app says
   assert.equal(alerts(lite, DEFAULT_POLICY, TODAY).length, 0);
   const full = { ...stock().find((m) => m.id === 'NAL-02') }, same = matchFleet({ type: 'NAL' }, [{ ...full, id: 'L', lite: true }, full], [drone('X10-1')], DEFAULT_POLICY, TODAY);
   assert.equal(same.best.module, 'NAL-02'); // all else equal, the module that can open itself goes first
+});
+
+test('Lite module: the app and the website use the same empty weight', async () => {
+  const { LITE } = await import('../src/data/fleet.js'), { LITE_G } = await import('../Module/Police app software/catalog.js');
+  assert.equal(LITE_G, LITE.emptyG);
 });
