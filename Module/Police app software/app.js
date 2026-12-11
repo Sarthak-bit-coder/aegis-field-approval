@@ -21,6 +21,7 @@ import { mapSvg, shapesFor } from './map.js';
 import { compare, readCall } from './call-ai.js';
 import { reports } from './reports.js';
 import { ROLES, user } from './auth.js';
+import { watchBot } from './bot-app.js';
 import { PHONE_CALLS, summarise } from './phone.js';
 import { allDrones } from './my-drones.js';
 import { Flight, LINKS, linkFor } from './drone-link.js';
@@ -29,7 +30,7 @@ import { carouselSvg, turnTo } from './carousel-view.js';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const because = (codes) => codes.map((c) => reasonList.codes[c]?.text ?? c).join('. ');
-const DRONES = allDrones(); // our two, plus the ones this team added on the fleet page
+let DRONES = allDrones(); // our two, plus the ones this team added on the fleet page
 const droneName = (id) => DRONES.find((d) => d.id === id)?.name ?? id;
 const nfcOk = 'NDEFReader' in globalThis && globalThis.isSecureContext;
 let S, abort, ver = 0, ringing = 0; // S: state for the current call; ver: newest suggestion request, so a slow answer cannot overwrite a newer one
@@ -74,6 +75,18 @@ function reset() {
   enable(false); $('approve').disabled = true; $('reject').disabled = true;
   $('nfc-note').textContent = 'Scanning opens once a module is ready.';
   log('Ready.');
+}
+
+/** The Telegram bot made a drone. Show it, and run its call on its own, unless the officer is in the middle of something. Never approves. */
+function fromBot(x, drone) {
+  DRONES = allDrones();
+  const run = () => { $('bot').querySelector('button')?.remove(); hangUp(); document.querySelectorAll('#samples button').forEach((b) => b.setAttribute('aria-pressed', 'false')); $('call-text').value = x.call.text; $('lat').value = x.form.lat; $('lon').value = x.form.lon; reset(); S.incident = x.call.id; log(`The Telegram bot sent ${esc(drone.name)} and a made-up call.`); analyse(); };
+  $('bot').hidden = false;
+  $('bot').innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 14l20 20M34 14 14 34" stroke="currentColor" stroke-width="3"/><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="11" cy="11" r="7"/><circle cx="37" cy="11" r="7"/><circle cx="11" cy="37" r="7"/><circle cx="37" cy="37" r="7"/></g><rect x="18" y="18" width="12" height="12" rx="3" fill="#ff6b2c"/></svg>
+    <div><p class="lead">${x.module ? `I recommend this module: <b>${esc(x.module)}</b>` : 'No module fits this drone'}</p><p class="small">${x.module ? `${esc(x.moduleName)}, ${esc(x.grams)} g. ` : ''}${esc(drone.name)} is made up, sent by your Telegram bot, and has ${Math.max(0, drone.limitG)} g of room. It is in the fleet now.${x.call ? ' The suggestion below compares the whole fleet, so it may pick another drone.' : ''}</p></div>${x.call ? '<button type="button">Open its call</button>' : ''}`;
+  if (!x.call) return ready();
+  $('bot').querySelector('button').addEventListener('click', run);
+  if (!S.a && $('phone-out').hidden) run(); else ready();
 }
 
 function pickCall(i) {
@@ -415,6 +428,7 @@ if (!globalThis.crypto?.subtle) {
   $('officer').addEventListener('input', () => { sessionStorage.setItem('aegis.officer', $('officer').value); ready(); });
   if (me) { $('officer').disabled = true; $('role').disabled = true; if (mayApprove && me.role !== 'admin') $('role').value = ROLES[me.role].name; else $('role').innerHTML = `<option>${esc(ROLES[me.role].name)}</option>`; }
   $('hint').innerHTML = me ? `<p>Signed in as <b>${esc(me.name)}</b>, ${esc(ROLES[me.role].name.toLowerCase())}. ${esc(ROLES[me.role].can)}.</p>` : '<p><b>Preview.</b> Play the officer with made-up calls. <a href="./signin.html">Sign in</a> or <a href="./signup.html">sign up</a> to see what each role can do.</p>';
+  watchBot(fromBot);
   $('approve').addEventListener('click', approve);
   $('reject').addEventListener('click', reject);
   $('restart').addEventListener('click', () => pickCall(Math.max(0, calls.findIndex((c) => c.id === S.incident))));

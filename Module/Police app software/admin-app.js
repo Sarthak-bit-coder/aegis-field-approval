@@ -1,4 +1,6 @@
 // Admin page of the private website: invite people, give a new password link, block and unblock. The server checks the admin on every call.
+import { askBot } from './bot-app.js';
+
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ROLE = { officer: 'Police officer', responder: 'First responder', dispatcher: 'Dispatcher', admin: 'Admin' };
@@ -31,5 +33,9 @@ $('people').addEventListener('click', async (e) => {
   const r = await ask(act === 'block' || act === 'unblock' ? { do: 'active', id, on: act === 'unblock' } : { do: act, id });
   if (r.error) bad(r.error); else if (r.token) show(r.token, id);
   draw();
+});
+$('bot').addEventListener('submit', async (e) => {
+  e.preventDefault(); const r = await askBot({ do: 'setup', token: $('token').value }); $('token').value = '';
+  $('bot-out').innerHTML = r.error ? `<p><span class="pill bad">Stopped</span>${esc(r.error)}</p>` : `<p><span class="pill ok">Connected</span>@${esc(r.name)} answers for this website now. Each person links their own chat on the Fleet readiness page.</p>`;
 });
 draw();

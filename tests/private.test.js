@@ -49,10 +49,10 @@ test('blocking ends open sessions, and a new password link ends the old ones', a
   const { auth, req, post, admin, tick } = site(), boss = await admin(), join = await post({ do: 'join', token: (await post(sam, boss)).token, password: PW });
   assert.equal(await auth.gate(req('/', { cookie: join.cookie })), null);
   const { token } = await post({ do: 'reset', id: 'badge-4471' }, boss);
-  assert.equal((await post({ do: 'active', id: 'badge-4471', on: false }, boss)).status, 200); tick(31);
+  assert.equal((await post({ do: 'active', id: 'badge-4471', on: false }, boss)).status, 200); tick(51);
   assert.ok(await auth.gate(req('/', { cookie: join.cookie }))); assert.equal((await post({ do: 'signin', id: 'badge-4471', password: PW })).status, 401);
   assert.equal((await post({ do: 'join', token, password: PW })).status, 404); // blocking kills a waiting link too
-  await post({ do: 'active', id: 'badge-4471', on: true }, boss); tick(31); assert.ok(await auth.gate(req('/', { cookie: join.cookie })), 'an old session stays closed');
+  await post({ do: 'active', id: 'badge-4471', on: true }, boss); tick(51); assert.ok(await auth.gate(req('/', { cookie: join.cookie })), 'an old session stays closed');
   const again = await post({ do: 'join', token: (await post({ do: 'reset', id: 'badge-4471' }, boss)).token, password: 'another plain phrase' }); assert.equal(again.role, 'officer');
   assert.equal((await post({ do: 'signin', id: 'badge-4471', password: PW })).status, 401);
   assert.equal((await post({ do: 'active', id: 'boss', on: false }, boss)).status, 400);

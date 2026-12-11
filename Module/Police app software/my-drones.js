@@ -43,14 +43,16 @@ export function makeDrone(f, n = 1) {
   if (at.lat === null || at.lon === null || !(Math.abs(at.lat) <= 90 && Math.abs(at.lon) <= 180)) errors.push('Enter where the drone is kept, as latitude and longitude.');
   if (!DRONES.some((d) => d.dock === f.dock)) errors.push('Choose the dock it uses.');
   if (!Object.hasOwn(LINKS, f.link ?? '')) errors.push('Choose the app that flies it.');
-  if (f.confirmed !== true) errors.push("Check the figures on the maker's page and tick the box.");
+  const auto = f.confirmed !== true && typeof f.auto === 'string' && f.auto.trim() ? f.auto.trim().slice(0, 60) : ''; // added without a person: flagged until one checks
+  if (f.confirmed !== true && !auto) errors.push("Check the figures on the maker's page and tick the box.");
   if (errors.length) return { errors };
   const marginG = v.mtowG - v.massG;
   return { drone: { id: `OWN-${n}`, own: true, name, dock: f.dock, link: f.link, at, size: String(f.size ?? '').trim().slice(0, 60), ...v, marginG, ...(v.payloadG !== null && { attachG: v.payloadG }), bracketG: MOUNT_G, limitG: roomFor(v),
-    src: `figures confirmed by ${String(f.by ?? '').trim().slice(0, 31) || 'a person'}, not tested by us`, url: /^https:\/\/[^\s"<>]{4,200}$/.test(f.url ?? '') ? f.url : '' } };
+    ...(auto && { unchecked: true, auto }),
+    src: auto ? `figures read by ${auto}, not checked by a person yet` : `figures confirmed by ${String(f.by ?? '').trim().slice(0, 31) || 'a person'}, not tested by us`, url: /^https:\/\/[^\s"<>]{4,200}$/.test(f.url ?? '') ? f.url : '' } };
 }
 
-const good = (d) => { const r = makeDrone({ ...d, lat: d?.at?.lat, lon: d?.at?.lon, confirmed: true }, 1); return !!r.drone && /^OWN-\d{1,4}$/.test(d.id) && { ...r.drone, id: d.id, src: typeof d.src === 'string' ? d.src : r.drone.src }; };
+const good = (d) => { const r = makeDrone({ ...d, lat: d?.at?.lat, lon: d?.at?.lon, confirmed: !d?.unchecked }, 1); return !!r.drone && /^OWN-\d{1,4}$/.test(d.id) && { ...r.drone, id: d.id, src: typeof d.src === 'string' ? d.src : r.drone.src }; };
 /** Saved drones are worked out again from their figures, so an edited limit in storage changes nothing. */
 export function myDrones(local = globalThis.localStorage) {
   try { const a = JSON.parse(local?.getItem(KEY) ?? '[]'); return Array.isArray(a) ? a.map((d) => d && good(d)).filter(Boolean).slice(0, 20) : []; } catch { return []; }
@@ -63,6 +65,8 @@ export function addDrone(f, local = globalThis.localStorage) {
   local.setItem(KEY, JSON.stringify([...all, r.drone]));
   return r;
 }
+/** A person has looked at the figures of a drone that was added automatically. */
+export const confirmDrone = (id, by, local = globalThis.localStorage) => local.setItem(KEY, JSON.stringify(myDrones(local).map((d) => { if (d.id !== id || !d.unchecked) return d; const { unchecked, auto, ...x } = d; return { ...x, src: `figures confirmed by ${String(by ?? '').trim().slice(0, 31) || 'a person'}, not tested by us` }; })));
 export const removeDrone = (id, local = globalThis.localStorage) => local.setItem(KEY, JSON.stringify(myDrones(local).filter((d) => d.id !== id)));
 export const allDrones = (local) => [...DRONES, ...myDrones(local)];
 

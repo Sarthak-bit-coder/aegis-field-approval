@@ -11,3 +11,4 @@ shots/
 approval-log.jsonl
 dist-officer/
 dist-demo/
+*.url

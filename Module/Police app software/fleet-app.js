@@ -4,7 +4,9 @@ import { TYPES } from '../../src/practice/logic.js';
 import { stock, checkPolicy, scorecard, matchFleet, alerts, enduranceMin } from './fleet.js';
 import { KITS, kitMassG } from './catalog.js';
 import { today, loadPolicy } from './settings.js';
-import { FIELDS, KNOWN, MOUNT_G, addDrone, allDrones, lookUp, removeDrone } from './my-drones.js';
+import { FIELDS, KNOWN, MOUNT_G, addDrone, allDrones, lookUp, removeDrone, confirmDrone } from './my-drones.js';
+import { fileText, randomSheet, readSpec } from './spec-reader.js';
+import { drawLink, watchBot } from './bot-app.js';
 import { LINKS, linkFor } from './drone-link.js';
 import { user } from './auth.js';
 import { verifyAudit, toCsv, browserStore } from './audit.js';
@@ -111,7 +113,7 @@ function download() {
 const own = (k) => $(`own-${k}`);
 function drawOwn() {
   const mine = DRONES.filter((d) => d.own);
-  $('own-list').innerHTML = mine.length ? `<ul class="checks">${mine.map((d) => `<li><b>${esc(d.name)}</b> ${d.limitG > 0 ? `has ${d.limitG} g of room for a module` : `cannot carry a module: our ${d.bracketG} g mount alone is too much`}. <button type="button" data-drop="${d.id}" aria-label="Remove ${esc(d.name)}">Remove</button></li>`).join('')}</ul>` : '';
+  $('own-list').innerHTML = mine.length ? `<ul class="checks">${mine.map((d) => `<li><b>${esc(d.name)}</b> ${d.limitG > 0 ? `has ${d.limitG} g of room for a module` : `cannot carry a module: our ${d.bracketG} g mount alone is too much`}. ${d.unchecked ? `<span class="pill warn">Not checked</span> <button type="button" data-check="${d.id}">I checked its figures</button> ` : ''}<button type="button" data-drop="${d.id}" aria-label="Remove ${esc(d.name)}">Remove</button></li>`).join('')}</ul>` : '';
 }
 function redraw() { DRONES = allDrones(); drawOwn(); drawDrones(); drawKits(); drawGrid(); recommend(); }
 /** Fills the form from a lookup and clears the tick, so a person looks again. */
@@ -127,6 +129,25 @@ async function find() {
   own('found').dataset.size = r.spec.size ?? '';
   const gaps = Object.entries(FIELDS).filter(([k]) => k !== 'payloadG' && r.spec[k] == null).map(([, [l]]) => l.toLowerCase());
   own('found').innerHTML = `<p><span class="pill ${gaps.length ? 'warn' : 'ok'}">${r.how === 'ai' ? 'AI search' : 'Our list'}</span>${r.spec.size ? `Size ${esc(r.spec.size)}. ` : ''}${esc(r.spec.note ?? '')} ${gaps.length ? `Still missing: ${esc(gaps.join(', '))}.` : ''} ${own('url').value.startsWith('https://') ? `<a href="${esc(own('url').value)}" target="_blank" rel="noopener noreferrer">Open the maker's page</a>` : ''}</p>`;
+}
+/** A spec sheet's words -> a drone in the fleet. If a figure is missing the form is filled in instead, and a person types the rest. */
+function upload(text, file) {
+  const { spec, missing } = readSpec(text, file), r = addDrone({ ...spec, lat: own('lat').value, lon: own('lon').value, dock: own('dock').value, link: spec.link ?? 'hand', auto: `the spec reader from ${file}` });
+  const got = Object.entries(FIELDS).filter(([k]) => spec[k] !== null).map(([k, [l, u]]) => `<li><span class="pill ok">Read</span>${esc(l)}: ${spec[k]} ${u}</li>`).join('');
+  if (r.errors) {
+    for (const k of Object.keys(FIELDS)) own(k).value = spec[k] ?? ''; own('name').value = spec.name; own('url').value = spec.url; own('ok').checked = false;
+    const why = missing.length ? `Not in the file: ${missing.map((k) => FIELDS[k][0].toLowerCase()).join(', ')}. Type ${missing.length > 1 ? 'them' : 'it'} below.` : r.errors.join(' ');
+    $('up-out').innerHTML = `<p><span class="pill warn">Not added yet</span>${esc(why)}</p><ul class="checks">${got}</ul>`; return;
+  }
+  redraw();
+  const d = r.drone, best = Object.keys(TYPES).map((type) => matchFleet({ type, at: null }, stock(), [d], policy, today).best).filter(Boolean).sort((a, b) => a.reasons.length - b.reasons.length || a.grams - b.grams);
+  $('up-out').innerHTML = `<p><span class="pill ok">Added</span><b>${esc(d.name)}</b> is in the fleet. ${d.limitG > 0 ? `It has ${d.limitG} g of room for a module after our ${MOUNT_G} g mount.` : `Our ${MOUNT_G} g mount alone is over its limit, so no module can go on it.`} ${best.length ? `It can carry ${esc([...new Set(best.map((b) => b.module))].join(', '))}.` : d.limitG > 0 ? 'No module in its dock is light enough and ready.' : ''}</p><ul class="checks">${got}</ul><p class="small">Check these against the maker's page, then press "I checked its figures".</p>`;
+}
+async function uploadFile(e) {
+  const f = e.target.files[0]; if (!f) return;
+  $('up-out').innerHTML = '<p class="muted">Reading...</p>';
+  try { upload(await fileText(f), f.name); } catch (x) { $('up-out').innerHTML = `<p><span class="pill bad">Stopped</span>${esc(x.message)}</p>`; }
+  e.target.value = '';
 }
 function saveOwn(ev) {
   ev.preventDefault();
@@ -149,6 +170,9 @@ if (!globalThis.crypto?.subtle) {
   own('dock').innerHTML = DRONES.filter((d) => !d.own).map((d) => `<option value="${d.dock}">${d.dock}, with the ${esc(d.name)}'s modules</option>`).join('');
   own('link').innerHTML = Object.entries(LINKS).map(([k, l]) => `<option value="${k}">${esc(l.name)}</option>`).join(''); own('link').value = 'hand';
   own('find').addEventListener('click', find); $('own').addEventListener('submit', saveOwn);
-  own('list').addEventListener('click', (e) => { if (e.target.dataset.drop) { removeDrone(e.target.dataset.drop); redraw(); } });
+  drawLink($('bot-link')); watchBot(redraw);
+  $('up-file').addEventListener('change', uploadFile);
+  $('up-random').addEventListener('click', () => { const s = randomSheet(); upload(s.text, 'a random made-up sheet'); $('up-out').insertAdjacentHTML('beforeend', `<details><summary>The sheet it read</summary><pre class="mono">${esc(s.text)}</pre></details>`); });
+  own('list').addEventListener('click', (e) => { if (e.target.dataset.check) { confirmDrone(e.target.dataset.check, user()?.id); redraw(); } if (e.target.dataset.drop) { removeDrone(e.target.dataset.drop); redraw(); } });
   drawOwn(); drawPolicy(); drawDrones(); drawKits(); drawGrid(); drawAlerts(); recommend(); drawAudit();
 }

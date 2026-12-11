@@ -35,7 +35,7 @@ export function checkPair(m, drone, policy = DEFAULT_POLICY, today) {
   expiry.severity = expiry.ok ? 'ok' : policy.expiry;
   charge.severity = charge.ok ? 'ok' : policy.charge === 'warn' && m.charge >= policy.warnCharge ? 'warn' : 'block';
   seat.severity = seat.ok ? 'ok' : 'block';
-  const checks = [mass, expiry, charge, seat], bad = checks.filter((c) => !c.ok);
+  const checks = [mass, expiry, charge, seat, ...(drone.unchecked ? [{ code: 'unchecked_figures', ok: false, severity: 'warn', detail: `nobody has checked the ${drone.name}'s figures yet` }] : [])], bad = checks.filter((c) => !c.ok);
   const verdict = bad.some((c) => c.severity === 'block') ? 'blocked' : bad.length ? 'warn' : 'go';
   return { module: m.id, drone: drone.id, verdict, checks, reasons: bad.map((c) => c.code) };
 }

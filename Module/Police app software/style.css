@@ -180,3 +180,8 @@ meter::-webkit-meter-optimum-value { background: var(--ok); border-radius: 99px;
 
 /* columns and the map card */
 .col.tight { gap: 14px; }
+
+/* What the Telegram bot sent */
+.card.bot:not([hidden]) { grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; border-color: var(--go); }
+.card.bot svg { width: 56px; } .card.bot p { margin: 0; } .card.bot .small { margin-top: 4px; }
+@media (max-width: 640px) { .card.bot:not([hidden]) { grid-template-columns: 44px minmax(0, 1fr); } .card.bot svg { width: 44px; } .card.bot button { grid-column: 1 / -1; } }

@@ -52,8 +52,15 @@
 
     <section class="card" aria-labelledby="h-own">
       <h2 id="h-own">Add your own drone</h2>
-      <p class="muted small">Type its name and look it up. Nothing is saved until you check the figures against the maker's page and confirm them. Then it joins every recommendation in this browser.</p>
+      <p class="muted small">Upload its spec sheet and it joins the fleet by itself. The reader runs on this device, so the file is not sent anywhere. Until you check the figures, every suggestion with that drone carries a warning.</p>
+      <div class="row end">
+        <label class="field" for="up-file">Spec sheet: PDF, TXT, CSV or JSON<input id="up-file" type="file" accept=".pdf,.txt,.csv,.tsv,.json,.md"></label>
+        <button type="button" id="up-random">Try it with a random made-up drone</button>
+      </div>
+      <div id="up-out" aria-live="polite"></div>
       <div id="own-list"></div>
+      <section id="bot-link" hidden><h3>Add one from Telegram</h3><p class="muted small">The bot only makes made-up drones. Telegram can read bot chats, so never send it anything real.</p><div></div></section>
+      <h3>Or type its name</h3>
       <form id="own" novalidate>
         <div class="row end"><label class="field" for="own-name">Drone name<input id="own-name" autocomplete="off" maxlength="40" list="own-known" placeholder="DJI Matrice 30T"></label><datalist id="own-known"></datalist><button type="button" class="primary" id="own-find">Look it up</button></div>
         <div id="own-found" aria-live="polite"></div>

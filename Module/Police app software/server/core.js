@@ -4,10 +4,10 @@
 import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 
 export const ROLE_IDS = ['officer', 'responder', 'dispatcher'];
-export const LIMITS = { sessionS: 12 * 3600, inviteS: 72 * 3600, tries: 8, lockS: 900, cacheMs: 30000, body: 4096 };
+export const LIMITS = { sessionS: 12 * 3600, inviteS: 72 * 3600, tries: 8, lockS: 900, cacheMs: 50000, body: 4096 };
 const COOKIE = '__Host-aegis', ID = /^[a-z0-9][a-z0-9_-]{2,19}$/;
 // The only things a signed-out visitor can load. An allow list, so a new file is private until someone adds it here.
-const OPEN = new Set(['/enter', '/enter/', '/enter/index.html', '/enter/enter.js', '/enter/enter.css', '/robots.txt', '/api/account']);
+const OPEN = new Set(['/enter', '/enter/', '/enter/index.html', '/enter/enter.js', '/enter/enter.css', '/robots.txt', '/api/account', '/api/telegram']);
 
 const sha = (s) => createHash('sha256').update(s).digest('hex');
 const same = (a, b) => timingSafeEqual(createHash('sha256').update(a).digest(), createHash('sha256').update(b).digest());
@@ -115,22 +115,26 @@ export function createAuth({ store, secret, now = () => Date.now() }) {
     },
   };
 
+  /** A request that changes something: from our own page, small, and JSON. -> { body } or { error }. */
+  async function body(req) {
+    let from = null; try { from = new URL(req.headers.get('origin')).host; } catch { /* no origin */ }
+    if (!from || from !== req.headers.get('host') || !(req.headers.get('content-type') ?? '').startsWith('application/json')) return { error: json(403, { error: 'this request came from another website' }) };
+    const raw = await req.text(); let b;
+    if (raw.length > LIMITS.body) return { error: json(413, { error: 'too long' }) };
+    try { b = JSON.parse(raw); } catch { /* not JSON */ }
+    return b && typeof b === 'object' ? { body: b } : { error: json(400, { error: 'bad request' }) };
+  }
   /** GET: who am I. POST { do: ... }: everything else. */
   async function account(req) {
     if (req.method === 'GET') { const u = await who(req); return u ? json(200, pub(u)) : json(401, { error: 'sign in first' }); }
     if (req.method !== 'POST') return json(405, { error: 'not allowed' });
-    let from = null; try { from = new URL(req.headers.get('origin')).host; } catch { /* no origin */ }
-    if (!from || from !== req.headers.get('host') || !(req.headers.get('content-type') ?? '').startsWith('application/json')) return json(403, { error: 'this request came from another website' });
-    const raw = await req.text(); let b;
-    if (raw.length > LIMITS.body) return json(413, { error: 'too long' });
-    try { b = JSON.parse(raw); } catch { return json(400, { error: 'bad request' }); }
-    if (!b || typeof b !== 'object') return json(400, { error: 'bad request' });
+    const { error, body: b } = await body(req); if (error) return error;
     if (Object.hasOwn(DO, b.do ?? '')) return DO[b.do](b);
     if (!Object.hasOwn(ADMIN, b.do ?? '')) return json(400, { error: 'bad request' });
     const me = await who(req, true);
     return me?.role === 'admin' ? ADMIN[b.do](b, me) : json(403, { error: 'only an admin can do that' });
   }
-  return { gate, account, who, invite };
+  return { gate, account, who, invite, body };
 }
 
 export const memory = () => { const m = new Map(); return { m, get: async (k) => (m.has(k) ? JSON.parse(m.get(k)) : null), put: async (k, v) => { m.set(k, JSON.stringify(v)); }, del: async (k) => { m.delete(k); }, list: async (p) => [...m.keys()].filter((k) => k.startsWith(p)) }; };
