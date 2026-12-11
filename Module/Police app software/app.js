@@ -413,7 +413,7 @@ if (!globalThis.crypto?.subtle) {
   $('sim-bad').addEventListener('click', () => onTag(tagText(S.mod.id === 'BLD-01' ? 'FLT-01' : 'BLD-01')));
   $('officer').value = me?.id ?? sessionStorage.getItem('aegis.officer') ?? '';
   $('officer').addEventListener('input', () => { sessionStorage.setItem('aegis.officer', $('officer').value); ready(); });
-  if (me) { $('officer').disabled = true; $('role').disabled = true; if (mayApprove) $('role').value = ROLES[me.role].name; else $('role').innerHTML = `<option>${esc(ROLES[me.role].name)}</option>`; }
+  if (me) { $('officer').disabled = true; $('role').disabled = true; if (mayApprove && me.role !== 'admin') $('role').value = ROLES[me.role].name; else $('role').innerHTML = `<option>${esc(ROLES[me.role].name)}</option>`; }
   $('hint').innerHTML = me ? `<p>Signed in as <b>${esc(me.name)}</b>, ${esc(ROLES[me.role].name.toLowerCase())}. ${esc(ROLES[me.role].can)}.</p>` : '<p><b>Preview.</b> Play the officer with made-up calls. <a href="./signin.html">Sign in</a> or <a href="./signup.html">sign up</a> to see what each role can do.</p>';
   $('approve').addEventListener('click', approve);
   $('reject').addEventListener('click', reject);

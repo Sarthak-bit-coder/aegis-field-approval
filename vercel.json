@@ -2,6 +2,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist-officer",
   "framework": null,
+  "proxy": {
+    "entrypoint": "gate.js"
+  },
   "headers": [
     {
       "source": "/(.*)",

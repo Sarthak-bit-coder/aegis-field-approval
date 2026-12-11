@@ -1,0 +1,12 @@
+/* The only style a signed-out visitor gets, so it stands alone. */
+:root { color-scheme: dark; } * { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px 20px; background: #080b12; color: #f4f6f9; font: 16px/1.5 Inter, system-ui, sans-serif; }
+main { width: 100%; max-width: 400px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 650; margin: 0 0 40px; } .logo svg { width: 28px; }
+h1 { font-size: 2.25rem; line-height: 1.1; letter-spacing: -.03em; margin: 0 0 8px; } p { margin: 0 0 24px; color: #d4dae4; } .small { font-size: 14px; color: #a7b0c0; }
+form:not([hidden]) { display: grid; } label { font-weight: 600; margin-bottom: 6px; }
+input { font: inherit; color: inherit; background: #121722; border: 1px solid #566178; border-radius: 12px; padding: 12px 14px; margin-bottom: 18px; width: 100%; } input[readonly] { color: #a7b0c0; }
+#rule { margin: -10px 0 18px; }
+button { font: 650 16px/1 inherit; font-family: inherit; min-height: 50px; border: 0; border-radius: 14px; background: #ff6b2c; color: #14100d; cursor: pointer; } button:hover { background: #ff834d; } button:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 3px solid #ff9a6b; outline-offset: 2px; }
+#out { margin: 18px 0; color: #ff8a80; } #out:empty { margin: 8px 0; }

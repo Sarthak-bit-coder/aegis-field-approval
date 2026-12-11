@@ -1,6 +1,6 @@
 // What every page shares: the phone menu, the daylight theme, who is signed in and the footer.
 import { footCols, SITE } from './links.js';
-import { user, signOut } from './auth.js';
+import { PRIVATE, user, signOut } from './auth.js';
 
 const $ = (s) => document.querySelector(s), root = document.documentElement, bar = $('.bar'), burger = $('.burger'), theme = $('.theme');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -21,7 +21,8 @@ const me = user();
 if (me) {
   $('.side').insertAdjacentHTML('afterbegin', `<span class="who">${esc(me.name)}</span>`);
   $('.side .btn').outerHTML = '<button type="button" id="sign-out">Sign out</button>';
-  $('#sign-out').addEventListener('click', () => { signOut(); sessionStorage.removeItem('aegis.officer'); location.href = './signin.html'; });
+  $('#sign-out').addEventListener('click', async () => { await signOut(); sessionStorage.removeItem('aegis.officer'); location.href = PRIVATE ? '/enter/' : './signin.html'; });
+  if (me.role === 'admin') $('#links').insertAdjacentHTML('beforeend', `<a href="./admin.html"${location.pathname.endsWith('/admin.html') ? ' aria-current="page"' : ''}>People</a>`);
 }
 
 // Phone menu
